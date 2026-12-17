@@ -34,7 +34,7 @@ docs/SETUP-GOOGLE.md  panduan mengaktifkan login Google
 
 1. Buat repo publik baru di GitHub, lalu unggah semua isi folder ini (tombol **Add file → Upload files**).
 2. Buka **Settings → Pages**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
-3. Sekitar satu menit kemudian situsnya aktif di `https://USERNAME.github.io/NAMA-REPO/`.
+3. Sekitar satu menit kemudian situsnya aktif di `https://USERNAME.github.io/NAMA-REPO/` (versi resmi: https://bekal-ramadhan.github.io/).
 4. Untuk mengaktifkan login Google, ikuti [docs/SETUP-GOOGLE.md](docs/SETUP-GOOGLE.md). Tanpa langkah ini aplikasi tetap jalan dalam mode tamu.
 
 ## Memperbarui aplikasi

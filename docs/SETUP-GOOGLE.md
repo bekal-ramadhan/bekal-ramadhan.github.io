@@ -77,7 +77,7 @@ Commit, tunggu sekitar satu menit, lalu buka situsnya dan coba **Masuk dengan Go
 
 | Pesan | Penyebab |
 |---|---|
-| `Error 400: origin_mismatch` / `redirect_uri_mismatch` | Origin di langkah 5 tidak persis `https://USERNAME.github.io` |
+| `Error 400: origin_mismatch` / `redirect_uri_mismatch` | Origin di langkah 5 tidak persis `https://bekal-ramadhan.github.io` |
 | `Access blocked: app has not completed verification` atau hanya akun tertentu yang bisa masuk | Aplikasi masih **Testing**; ulangi langkah 6 |
 | Layar Google memperingatkan "Google hasn't verified this app" | Biasanya karena ada logo atau scope di luar daftar langkah 4 |
 | Data tidak tersimpan setelah masuk | Kotak izin Google Drive tidak dicentang saat masuk; keluar lalu masuk lagi |
@@ -89,6 +89,6 @@ Commit, tunggu sekitar satu menit, lalu buka situsnya dan coba **Masuk dengan Go
 1. Create a Google Cloud project and enable the **Google Drive API**.
 2. Configure the OAuth consent screen as **External**, with your GitHub Pages URL as home page, `privacy.html` as the privacy policy, and `bekal-ramadhan.github.io` as an authorized domain. Skip the logo to avoid brand verification.
 3. Add the scopes `drive.appdata`, `openid`, `userinfo.email` and `userinfo.profile` (all non-sensitive).
-4. Create a **Web application** client with the authorized JavaScript origin `https://USERNAME.github.io`.
+4. Create a **Web application** client with the authorized JavaScript origin `https://bekal-ramadhan.github.io`.
 5. **Publish** the app to production.
 6. Paste the client ID into `config.js` and commit.
