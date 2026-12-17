@@ -9,6 +9,8 @@ Teman bersiap menyambut Ramadhan sejak Rajab dan Sya'ban, dan menemani selama Ra
 ## Fitur
 
 - **Hari ini:** checklist amalan harian yang menyesuaikan bulan (Rajab, Sya'ban, Ramadhan, 10 malam terakhir), doa hari ini, dan pengingat Al-Kahfi setiap Jumat.
+- **Atur amalan:** sembunyikan amalan bawaan dan tambahkan amalan sendiri (setiap hari, sebelum Ramadhan, saat Ramadhan, atau hari tertentu).
+- **Tarawih:** catat tiap malam Ramadhan (11 atau 23 rakaat atau jumlah lain, di masjid atau rumah, bersama imam sampai selesai), dengan rekap 30 malam.
 - **Jurnal:** suasana hati dan pertanyaan refleksi harian, dengan pertanyaan khusus Ramadhan. Bisa dicari dan disalin semuanya.
 - **Puasa:** kalender Rajab sampai Ramadhan yang menandai Senin/Kamis dan Ayyamul Bidh, isi jadwal otomatis (Senin-Kamis, Ayyamul Bidh, Daud), peringatan puasa Jumat sendirian dan mendahului Ramadhan, serta penghitung utang qadha.
 - **Dzikir pagi & petang:** teks Arab, latin, arti, sumber, dan tombol penghitung.
@@ -58,7 +60,7 @@ Koreksi teks, terjemahan, atau dalil sangat diterima. Lihat [CONTRIBUTING.md](CO
 
 ## English
 
-**Features:** a daily checklist that adapts to the month, a daily du'a, a Friday Al-Kahf reminder, a daily journal with Ramadan reflection prompts, a sunnah fasting planner with make-up (qadha) tracking, morning and evening dhikr with counters, a morning charity log, a Qur'an completion planner, and a guide with sources. Data is stored in the browser, or in the user's own Google Drive app folder after signing in with Google. There is no server, no ads and no tracking. It can be installed as a PWA and works offline.
+**Features:** a daily checklist that adapts to the month and can be customized with your own deeds, a taraweeh log for every Ramadan night, a daily du'a, a Friday Al-Kahf reminder, a daily journal with Ramadan reflection prompts, a sunnah fasting planner with make-up (qadha) tracking, morning and evening dhikr with counters, a morning charity log, a Qur'an completion planner, and a guide with sources. Data is stored in the browser, or in the user's own Google Drive app folder after signing in with Google. There is no server, no ads and no tracking. It can be installed as a PWA and works offline.
 
 **Deploy:** upload this folder to a public GitHub repo, then go to Settings → Pages → Deploy from a branch → `main` / root. To enable Google sign-in, follow [docs/SETUP-GOOGLE.md](docs/SETUP-GOOGLE.md).
 

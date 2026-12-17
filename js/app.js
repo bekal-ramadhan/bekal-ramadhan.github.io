@@ -3,7 +3,7 @@
 /* ---------- storage & Google Drive sync ---------- */
 const CFG=window.BEKAL_CONFIG||{};
 const KEY="bekalRamadhan.v1",JKEY=KEY+".j",SEEN=KEY+".seen",GKEY=KEY+".google";
-const DEF=()=>({lang:"id",off:0,cur:"Rp",defAmt:10000,days:{},fast:{},qd:{owe:0,paid:0},sed:[],del:[],q:{t:1,by:"ram",log:{}},nick:"",t:0});
+const DEF=()=>({lang:"id",off:0,cur:"Rp",defAmt:10000,days:{},fast:{},qd:{owe:0,paid:0},sed:[],del:[],q:{t:1,by:"ram",log:{}},nick:"",t:0,hide:{},custom:[],tw:{}});
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
@@ -42,7 +42,7 @@ function merge(rs,rj){let changed=false;
   for(const k in(rj||{})){const a=J[k],b=rj[k];if(b&&(!a||(b.t||0)>(a.t||0))){J[k]=b;changed=true}}
   if(rs){const newer=(rs.t||0)>(S.t||0),base=newer?rs:S,other=newer?S:rs;
     const m=Object.assign(DEF(),base);
-    m.days=Object.assign({},other.days,base.days);m.fast=Object.assign({},other.fast,base.fast);
+    m.days=Object.assign({},other.days,base.days);m.tw=Object.assign({},other.tw,base.tw);m.fast=Object.assign({},other.fast,base.fast);
     m.del=[...new Set([...(base.del||[]),...(other.del||[])])];const dl=new Set(m.del);
     const seen=new Set((base.sed||[]).map(x=>x.t));m.sed=[...(base.sed||[]),...(other.sed||[]).filter(x=>!seen.has(x.t))].filter(x=>!dl.has(x.t));
     m.q=Object.assign({},base.q,{log:Object.assign({},other.q&&other.q.log,base.q&&base.q.log)});
@@ -117,11 +117,20 @@ function renderHero(){const td=today(),h=hij(td);
 /* ---------- today ---------- */
 let viewKey=keyOf(today());
 const dayRec=k=>S.days[k]||(S.days[k]={c:{},dz:{}});
-function itemsFor(k){const x=infoOf(k),d=fromKey(k);let a=[...CHK];
-  if(x&&x.hm===9){a=[CHK_RAM[0],CHK_RAM[1],...CHK.slice(0,5),CHK_RAM[2],CHK_RAM[3],CHK_RAM[4],CHK[5],CHK[6],CHK[7]];if(x.hd>=21)a.push(CHK_LAST)}
+const KAHFI={id:"kahfi",t:{id:I.id.kahfi,en:I.en.kahfi},s:{id:I.id.kahfiS,en:I.en.kahfiS}};
+const CHK_TW=CHK_RAM.find(i=>i.id==="tarawih");
+/* tarawih night number for the evening of date k: night n is the evening before Ramadhan day n */
+function twNight(k){const d=add(fromKey(k),1),h=hij(d);return h.m===9?h.d:0}
+function builtinsFor(k){const x=infoOf(k),d=fromKey(k);let a=[...CHK];
+  if(x&&x.hm===9){a=[CHK_RAM[0],CHK_RAM[1],...CHK.slice(0,5),CHK_RAM[2],CHK_RAM[3],CHK[5],CHK[6],CHK[7]];if(x.hd>=21)a.push(CHK_LAST)}
   else{if(S.fast[k]||sunnahDay(x||{d,hm:0,hd:hij(d).d}))a.unshift(CHK_FAST);if(S.qd.owe-S.qd.paid>0)a.push(CHK_QADHA)}
-  if(d.getDay()===5)a.push({id:"kahfi",t:{id:I.id.kahfi,en:I.en.kahfi},s:{id:I.id.kahfiS,en:I.en.kahfiS}});
+  if(twNight(k)){const i=a.findIndex(z=>z.id==="witir");a.splice(i<0?a.length:i,0,CHK_TW)}
+  if(d.getDay()===5)a.push(KAHFI);
   return a}
+function customFor(k){const x=infoOf(k),ram=!!(x&&x.hm===9),wd=fromKey(k).getDay();
+  return(S.custom||[]).filter(c=>(c.ph==="all"||(c.ph==="ram"&&ram)||(c.ph==="pre"&&!ram))&&(!c.wd||!c.wd.length||c.wd.includes(wd)))
+    .map(c=>({id:c.id,t:{id:c.n,en:c.n},s:{id:c.note||"",en:c.note||""},cu:1}))}
+function itemsFor(k){const h=S.hide||{};return builtinsFor(k).filter(i=>!h[i.id]).concat(customFor(k))}
 function renderFri(){const k=viewKey,d=fromKey(k),el=document.getElementById("friday"),now=new Date();
   const fri=d.getDay()===5,thuNight=k===keyOf(today())&&d.getDay()===4&&now.getHours()>=18;
   if(!fri&&!thuNight){el.hidden=true;return}el.hidden=false;
@@ -170,7 +179,7 @@ function renderToday(){const k=viewKey,d=fromKey(k),r=dayRec(k),x=infoOf(k),h=hi
   document.getElementById("todayDate").textContent=gfmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+h.d+" "+t("hm")[h.m-1]+" "+h.y+" H";
   document.getElementById("dNext").disabled=k===keyOf(today());
   const qn=qNeed();
-  document.getElementById("chkList").innerHTML=itemsFor(k).map(i=>{let s=L(i.s);if(i.id==="quran")s=(S.lang==="id"?"Target: ":"Goal: ")+qn.need+(S.lang==="id"?" halaman hari ini.":" pages today.");
+  document.getElementById("chkList").innerHTML=itemsFor(k).map(i=>{let s=L(i.s);if(i.id==="tarawih")s=fill(t("twNight"),{n:twNight(k)})+s;if(i.id==="quran")s=(S.lang==="id"?"Target: ":"Goal: ")+qn.need+(S.lang==="id"?" halaman hari ini.":" pages today.");
     if(i.id==="fast"&&x&&sunnahDay(x)){const w=[];if([1,4].includes(d.getDay()))w.push(t("mk"));if(x.hd>=13&&x.hd<=15)w.push(t("bidh"));s=w.join(", ")+". "+s}
     return`<li><label><input type="checkbox" data-c="${i.id}" ${r.c[i.id]?"checked":""}><span><b>${esc(L(i.t))}</b><br><span class="src">${esc(s)}</span></span></label></li>`}).join("");
   const it=itemsFor(k),done=it.filter(i=>r.c[i.id]).length,p=it.length?Math.round(done/it.length*100):0;
@@ -180,15 +189,69 @@ function renderToday(){const k=viewKey,d=fromKey(k),r=dayRec(k),x=infoOf(k),h=hi
   const wk=[];for(let i=6;i>=0;i--){const dd=add(today(),-i),kk=keyOf(dd);wk.push(`<div><i title="${Math.round(pctFor(kk)*100)}%"><s style="height:${Math.round(pctFor(kk)*100)}%"></s></i>${esc(t("mon")[(dd.getDay()+6)%7])}</div>`)}
   document.getElementById("week").innerHTML=wk.join("");
   const ph=x&&x.hm===9&&x.hd>=21?"last":phaseKey();document.getElementById("todayTip").textContent=t("tips")[ph]||t("tips").pre;
-  renderFri();renderDoa();renderJr()}
+  renderFri();renderDoa();renderJr();renderTw();if(!document.getElementById("cust").hidden)renderCust()}
 document.getElementById("chkList").addEventListener("change",e=>{const id=e.target.dataset.c;if(!id)return;const r=dayRec(viewKey);if(e.target.checked)r.c[id]=1;else delete r.c[id];
   if(id==="fast"||id==="rfast"){const x=infoOf(viewKey);if(x){if(e.target.checked)S.fast[viewKey]=2;else if(S.fast[viewKey]===2)delete S.fast[viewKey];}}
   save();renderToday();renderFast()});
 document.getElementById("dPrev").onclick=()=>{viewKey=keyOf(add(fromKey(viewKey),-1));renderToday()};
 document.getElementById("dNext").onclick=()=>{const n=add(fromKey(viewKey),1);if(n<=today()){viewKey=keyOf(n);renderToday()}};
 
+
+/* ---------- tarawih ---------- */
+function renderTw(){const k=viewKey,n=twNight(k),el=document.getElementById("twCard");if(!n){el.hidden=true;return}el.hidden=false;
+  const e=(S.tw||{})[n]||{},std=[11,23].includes(e.r);
+  el.innerHTML=`<h3>${esc(fill(t("twT"),{n}))}</h3>
+  <div class="lab">${esc(t("twR"))}</div><div class="chips"><button data-r="11" aria-pressed="${e.r===11}">${esc(t("r11"))}</button><button data-r="23" aria-pressed="${e.r===23}">${esc(t("r23"))}</button>
+  <input type="number" id="twOther" min="1" max="99" inputmode="numeric" aria-label="${esc(t("twOther"))}" placeholder="${esc(t("twOther"))}" value="${e.r&&!std?e.r:""}"></div>
+  <div class="lab">${esc(t("twP"))}</div><div class="chips"><button data-p="masjid" aria-pressed="${e.p==="masjid"}">${esc(t("masjid"))}</button><button data-p="rumah" aria-pressed="${e.p==="rumah"}">${esc(t("rumah"))}</button></div>
+  <label class="imam"><input type="checkbox" id="twImam" ${e.im?"checked":""}><span><b>${esc(t("twImam"))}</b><br><span class="src">${esc(t("twImamS"))}</span></span></label>
+  <p class="src">${esc(t("twNote"))}</p>${e.r?`<button class="btn" id="twClr">${esc(t("twClear"))}</button>`:""}`}
+function setTw(fn){const k=viewKey,n=twNight(k);if(!n)return;S.tw=S.tw||{};const e=Object.assign({},S.tw[n]||{});fn(e);
+  if(e.r){e.k=k;S.tw[n]=e;dayRec(k).c.tarawih=1}else{delete S.tw[n];delete dayRec(k).c.tarawih}
+  save();renderToday();renderTwStat()}
+document.getElementById("twCard").addEventListener("click",ev=>{const r=ev.target.closest("[data-r]"),p=ev.target.closest("[data-p]");
+  if(r)setTw(e=>{e.r=e.r===+r.dataset.r?0:+r.dataset.r});
+  if(p)setTw(e=>{e.p=e.p===p.dataset.p?"":p.dataset.p;if(!e.r)e.r=11});
+  if(ev.target.closest("#twClr"))setTw(e=>{e.r=0})});
+document.getElementById("twCard").addEventListener("change",ev=>{if(ev.target.id==="twOther"){const v=Math.max(0,Math.min(99,+ev.target.value||0));setTw(e=>{e.r=v})}
+  if(ev.target.id==="twImam")setTw(e=>{e.im=ev.target.checked;if(!e.r)e.r=11})});
+function renderTwStat(){const el=document.getElementById("twStat"),nights=DAYS.filter(x=>x.hm===9).length||30,tw=S.tw||{};
+  const done=Object.keys(tw).filter(n=>tw[n]&&tw[n].r).length,m=Object.values(tw).filter(e=>e&&e.r&&e.p==="masjid").length;
+  el.innerHTML=`<h3>${esc(t("twStatT"))}</h3><p class="mute" style="margin:6px 0 0;font-size:14px">${esc(fill(t("twStatS"),{d:done,t:nights,m}))}</p>
+  <div class="twg">${Array.from({length:nights},(_,i)=>{const e=tw[i+1];return`<i class="${e&&e.r?(e.p==="masjid"?"m":"d"):""}" title="${e&&e.r?e.r+" "+esc(t("rak")):""}">${i+1}</i>`}).join("")}</div>
+  <p class="src" style="margin:8px 0 0">■ ${esc(t("masjid"))} · ■ ${esc(t("rumah"))}</p>`;
+  const ps=el.querySelectorAll(".src")[0];if(ps)ps.innerHTML=`<span style="color:var(--acc)">■</span> ${esc(t("masjid"))} · <span style="color:var(--pri)">■</span> ${esc(t("rumah"))}`}
+
+/* ---------- customize deeds ---------- */
+const WHEN={fast:"wFast",qadha:"wQadha",sahur:"wRam",rfast:"wRam",iftar:"wRam",feed:"wRam",tarawih:"wTw",lail:"wLast",kahfi:"wFri"};
+let custDraft={ph:"all",wd:[]};
+function renderCust(){const el=document.getElementById("cust"),hide=S.hide||{};
+  const all=[CHK_FAST,...CHK,CHK_QADHA,...CHK_RAM,CHK_LAST,KAHFI];
+  const nm=document.getElementById("cuName"),nt=document.getElementById("cuNote");const keepN=nm?nm.value:"",keepT=nt?nt.value:"";
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3>${esc(t("custT"))}</h3><button class="btn p" id="custClose">${esc(t("custClose"))}</button></div>
+  <div><b>${esc(t("custBuiltin"))}</b><div class="src">${esc(t("custBuiltinS"))}</div></div>
+  <div class="bl">${all.map(i=>`<label><input type="checkbox" data-show="${i.id}" ${hide[i.id]?"":"checked"}><span>${esc(L(i.t))}${WHEN[i.id]?` <small>· ${esc(t(WHEN[i.id]))}</small>`:""}</span></label>`).join("")}</div>
+  <b>${esc(t("custMine"))}</b>
+  <ul class="mine">${(S.custom||[]).length?S.custom.map(c=>`<li><span><b>${esc(c.n)}</b><br><small class="mute">${esc(t(c.ph==="ram"?"whenRam":c.ph==="pre"?"whenPre":"whenAll"))}${c.wd&&c.wd.length?" · "+esc(c.wd.map(w=>t("mon")[(w+6)%7]).join(", ")):""}${c.note?" · "+esc(c.note):""}</small></span><button class="btn" data-cdel="${esc(c.id)}">${esc(t("custDel"))}</button></li>`).join(""):`<li class="mute">${esc(t("custNone"))}</li>`}</ul>
+  <form id="cuForm"><label><span>${esc(t("custName"))}</span><input id="cuName" maxlength="60" required placeholder="${esc(t("custNamePh"))}"></label>
+  <label><span>${esc(t("custNote"))}</span><input id="cuNote" maxlength="80"></label>
+  <div><div class="lab" style="font-size:14px;font-weight:600">${esc(t("custWhen"))}</div><div class="chips">${[["all","whenAll"],["pre","whenPre"],["ram","whenRam"]].map(([v,l])=>`<button type="button" data-ph="${v}" aria-pressed="${custDraft.ph===v}">${esc(t(l))}</button>`).join("")}</div></div>
+  <div><div style="font-size:14px;font-weight:600">${esc(t("custDays"))}</div><div class="chips">${[1,2,3,4,5,6,0].map(w=>`<button type="button" data-wd="${w}" aria-pressed="${custDraft.wd.includes(w)}">${esc(t("mon")[(w+6)%7])}</button>`).join("")}</div></div>
+  <button class="btn a" type="submit">${esc(t("custAdd"))}</button></form>`;
+  document.getElementById("cuName").value=keepN;document.getElementById("cuNote").value=keepT}
+document.getElementById("custBtn").onclick=()=>{const el=document.getElementById("cust");el.hidden=!el.hidden;if(!el.hidden){renderCust();el.scrollIntoView({block:"nearest"})}};
+document.getElementById("cust").addEventListener("click",ev=>{const ph=ev.target.closest("[data-ph]"),wd=ev.target.closest("[data-wd]"),del=ev.target.closest("[data-cdel]");
+  if(ev.target.closest("#custClose")){document.getElementById("cust").hidden=true;document.getElementById("custBtn").focus();return}
+  if(ph){custDraft.ph=ph.dataset.ph;renderCust()}
+  if(wd){const w=+wd.dataset.wd;custDraft.wd=custDraft.wd.includes(w)?custDraft.wd.filter(x=>x!==w):[...custDraft.wd,w];renderCust()}
+  if(del){S.custom=(S.custom||[]).filter(c=>c.id!==del.dataset.cdel);save();renderToday()}});
+document.getElementById("cust").addEventListener("change",ev=>{const id=ev.target.dataset.show;if(!id)return;S.hide=Object.assign({},S.hide);if(ev.target.checked)delete S.hide[id];else S.hide[id]=1;save();renderToday()});
+document.getElementById("cust").addEventListener("submit",ev=>{ev.preventDefault();const n=document.getElementById("cuName").value.trim();if(!n)return;
+  S.custom=[...(S.custom||[]),{id:"u"+Date.now().toString(36),n,note:document.getElementById("cuNote").value.trim(),ph:custDraft.ph,wd:[...custDraft.wd]}];
+  custDraft={ph:"all",wd:[]};document.getElementById("cuName").value="";document.getElementById("cuNote").value="";save();renderToday()});
+
 /* ---------- fasting ---------- */
-function renderFast(){const tk=keyOf(today()),warn=[];const wrap=document.getElementById("calWrap");
+function renderFast(){renderTwStat();const tk=keyOf(today()),warn=[];const wrap=document.getElementById("calWrap");
   const byM=[7,8,9].map(m=>DAYS.filter(x=>x.hm===m));let html="";
   const lastSy=DAYS.filter(x=>x.hm===8).slice(-2).map(x=>x.k);
   for(const arr of byM){if(!arr.length)continue;const m=arr[0].hm;

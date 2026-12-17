@@ -164,3 +164,21 @@ Object.assign(I.en,{aGuest:"Guest · this device",aGuestT:"You're not signed in"
  gNotReady:"Google services haven't loaded. Check your connection and try again.",gNeedDrive:"Please allow Google Drive access so your data can be saved, then sign in again.",migrated:"This device's data has been merged into your Google Drive.",migrate:"Merge this device's data into Google Drive",
  sS:"Every morning two angels descend; one says, \"O Allah, give the one who spends a replacement\" (Bukhari 1442, Muslim 1010). This log is private to you, to protect sincerity.",
  shS:"Share this site's address. Everyone who signs in with Google keeps their data in their own Google Drive; without signing in, data stays on their device."});
+
+/* ---------- tarawih & custom deeds ---------- */
+Object.assign(I.id,{twT:"Tarawih malam ke-{n}",twR:"Jumlah rakaat (termasuk witir)",r11:"11 (8 + 3 witir)",r23:"23 (20 + 3 witir)",twOther:"Lainnya",twP:"Tempat",masjid:"Masjid",rumah:"Rumah",
+ twImam:"Bersama imam sampai selesai",twImamS:"Dicatat seperti shalat semalam penuh (HR. Tirmidzi 806, Abu Dawud 1375).",twClear:"Hapus catatan malam ini",
+ twNote:"Nabi ﷺ tidak menambah lebih dari 11 rakaat, di Ramadhan maupun selainnya (HR. Bukhari 1147, Muslim 738). 'Umar radhiyallahu 'anhu mengumpulkan kaum muslimin untuk tarawih berjamaah (HR. Bukhari 2010). Jumlah 23 rakaat diamalkan oleh banyak ulama; keduanya memiliki dasar.",
+ twStatT:"Tarawih Ramadhan",twStatS:"{d} dari {t} malam · {m} di masjid",twNight:"Malam ke-{n}. ",rak:"rakaat",
+ custBtn:"Atur amalan",custT:"Atur amalan harian",custClose:"Selesai",custBuiltin:"Amalan bawaan",custBuiltinS:"Hilangkan centang untuk menyembunyikan dari daftar harian.",custMine:"Amalan tambahanmu",
+ custName:"Nama amalan",custNamePh:"mis. Hafalan 1 ayat, Baca buku 10 halaman",custNote:"Keterangan (opsional)",custWhen:"Kapan",whenAll:"Setiap hari",whenPre:"Sebelum Ramadhan",whenRam:"Saat Ramadhan",
+ custDays:"Hari tertentu (kosongkan untuk setiap hari)",custAdd:"Tambah amalan",custNone:"Belum ada amalan tambahan.",custDel:"Hapus",
+ wFast:"hari puasa sunnah",wQadha:"jika ada utang puasa",wRam:"Ramadhan",wTw:"malam Ramadhan",wLast:"10 malam terakhir",wFri:"Jumat"});
+Object.assign(I.en,{twT:"Taraweeh, night {n}",twR:"Rak'ahs (including witr)",r11:"11 (8 + 3 witr)",r23:"23 (20 + 3 witr)",twOther:"Other",twP:"Where",masjid:"Mosque",rumah:"Home",
+ twImam:"With the imam until he finished",twImamS:"Recorded as praying the whole night (Tirmidhi 806, Abu Dawud 1375).",twClear:"Clear tonight's entry",
+ twNote:"The Prophet ﷺ did not exceed 11 rak'ahs, in Ramadan or otherwise (Bukhari 1147, Muslim 738). 'Umar (may Allah be pleased with him) gathered the people for taraweeh in congregation (Bukhari 2010). 23 rak'ahs is practised by many scholars; both have a basis.",
+ twStatT:"Ramadan taraweeh",twStatS:"{d} of {t} nights · {m} at the mosque",twNight:"Night {n}. ",rak:"rak'ahs",
+ custBtn:"Customize deeds",custT:"Customize daily deeds",custClose:"Done",custBuiltin:"Built-in deeds",custBuiltinS:"Untick to hide from the daily list.",custMine:"Your own deeds",
+ custName:"Deed",custNamePh:"e.g. Memorize 1 verse, Read 10 pages of a book",custNote:"Note (optional)",custWhen:"When",whenAll:"Every day",whenPre:"Before Ramadan",whenRam:"During Ramadan",
+ custDays:"Specific days (leave empty for every day)",custAdd:"Add deed",custNone:"No custom deeds yet.",custDel:"Delete",
+ wFast:"sunnah fasting days",wQadha:"when fasts are owed",wRam:"Ramadan",wTw:"Ramadan nights",wLast:"last 10 nights",wFri:"Fridays"});

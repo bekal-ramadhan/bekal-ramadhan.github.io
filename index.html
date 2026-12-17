@@ -146,6 +146,21 @@ main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
 .dt{margin-top:14px}.dt .lbl{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .dt .lbl span{font-size:14px;font-weight:700;color:var(--acc)}.dt .lbl button{border:0;background:none;color:var(--pri);font-weight:600;min-height:44px}
 .dt .lat{font-style:italic;color:var(--mute);font-size:15px}.dt p{margin:6px 0}
+.tw{margin-top:14px}.tw h3{font-size:20px}.tw .lab{font-size:14px;font-weight:700;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.chips button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--bg)}
+.chips input{width:120px}
+.tw .imam{display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer}.tw .imam input{width:24px;height:24px;min-height:0;accent-color:var(--acc);margin-top:2px}
+.cust{margin-top:12px;display:grid;gap:12px}.cust h3{font-size:20px}
+.cust .bl{display:grid;gap:6px}.cust .bl label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.cust .bl input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.cust .bl small{color:var(--mute);font-size:13px}
+.cust .mine li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.cust .mine li span{flex:1}
+.cust .mine{list-style:none;margin:0;padding:0}
+.cust form{display:grid;gap:10px}.cust form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.twg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:10px}
+.twg i{height:34px;border-radius:7px;background:var(--soft);display:grid;place-items:center;font-size:12px;font-style:normal;font-weight:700;color:var(--mute)}
+.twg i.d{background:var(--pri);color:var(--bg)}.twg i.m{background:var(--acc);color:#fff}
 .jr{margin-top:18px}.jr h3{font-size:22px}
 .moods{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .moods button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600}
@@ -159,12 +174,17 @@ main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
     <div class="dnav"><button id="dPrev" aria-label="Hari sebelumnya">‹</button><button id="dNext" aria-label="Hari berikutnya">›</button></div></div>
   <div class="fri" id="friday" hidden></div>
   <div class="tgrid">
-    <ul class="chk" id="chkList"></ul>
+    <div>
+      <ul class="chk" id="chkList"></ul>
+      <button class="btn" id="custBtn" style="margin-top:10px" data-i="custBtn">Atur amalan</button>
+      <div class="card cust" id="cust" hidden></div>
+    </div>
     <div>
       <div class="card"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/><text id="ringTxt" x="60" y="68" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">0%</text></svg>
         <div><b id="ringLbl">0 dari 0</b><div class="mute" data-i="ringSub">Sedikit tapi rutin lebih dicintai Allah (HR. Bukhari 6464, Muslim 783).</div></div></div>
         <div class="week" id="week"></div>
       </div>
+      <div class="card tw" id="twCard" hidden></div>
       <div class="card dt" id="doaToday"></div>
       <div class="tip" id="todayTip"></div>
     </div>
@@ -229,6 +249,7 @@ main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
         <div class="stat"><div><b id="sPl">0</b><span data-i="sPl">hari direncanakan</span></div><div><b id="sDn">0</b><span data-i="sDn">hari sudah puasa sunnah</span></div><div><b id="sRd">0</b><span data-i="sRd">hari puasa Ramadhan</span></div><div><b id="sUx">0</b><span data-i="sUx">hari berhalangan di Ramadhan</span></div></div>
         <ul class="warns" id="fWarn"></ul>
       </div>
+      <div class="card" id="twStat"></div>
       <div class="card"><h3 data-i="qT">Utang puasa (qadha)</h3><p class="mute" style="margin:6px 0 0;font-size:14px" data-i="qS">Utang Ramadhan lalu sebaiknya dilunasi sebelum Ramadhan berikutnya. 'Aisyah radhiyallahu 'anha mengqadha puasanya di bulan Sya'ban (HR. Bukhari 1950).</p>
         <div class="qd"><label for="qOwe" data-i="qOwe">Jumlah utang</label><input type="number" id="qOwe" min="0" max="60" inputmode="numeric"><span data-i="days">hari</span></div>
         <div class="qd"><button class="btn" id="qMin" aria-label="-1">−</button><b style="font-size:22px" id="qPaid">0</b><button class="btn p" id="qAdd" aria-label="+1">+1</button><span data-i="qPaid">sudah dibayar</span></div>
