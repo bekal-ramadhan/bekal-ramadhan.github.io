@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Teman bersiap Rajab, Sya'ban, dan Ramadhan: jadwal puasa sunnah, dzikir pagi petang, sedekah subuh, target khatam, doa harian, dan jurnal. Bahasa Indonesia & English.">
+<meta name="theme-color" content="#1e1650">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Bekal Ramadhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaff,#110d24);--ink:light-dark(#1d1638,#efeaff);--mute:light-dark(#655e84,#aaa3c9);--card:light-dark(#fff,#1b1637);--line:light-dark(#e4def6,#2f2856);--soft:light-dark(#f1edff,#231c46);--pri:light-dark(#3a2a92,#b9aaff);--acc:light-dark(#e05a30,#ff8a63);--night:#1e1650;--ok:light-dark(#2d6a4f,#7fd3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(24px,4vw,32px);font-weight:800}h3{font-size:18px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}.mute{color:var(--mute)}.ar{font-family:Amiri,serif;direction:rtl;font-size:24px;line-height:1.9}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}.btn.p{background:var(--pri);color:var(--bg);border-color:var(--pri)}.btn.a{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--night);color:#f3efff}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{font-weight:800;font-size:18px;display:flex;gap:10px;align-items:center;flex:1}
+.lang{display:flex;border:1px solid #ffffff40;border-radius:12px;overflow:hidden}
+.lang button{background:none;border:0;min-height:40px;min-width:48px;font-weight:700;color:#d9d2ff}
+.lang button[aria-pressed=true]{background:#ff8a63;color:#1e1650}
+.acct{background:#ffffff14;border:1px solid #ffffff30;color:#f3efff;border-radius:12px;min-height:40px;padding:0 12px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;max-width:48vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct i{width:9px;height:9px;border-radius:50%;background:#bdb6dc;flex:none}.acct.on i{background:#7fd3a6}.acct.ld i{background:#ffb79e}
+@media(max-width:520px){.brand span{display:none}}
+.wel{position:fixed;inset:0;z-index:20;background:#1e1650f2;display:grid;place-items:center;padding:16px;overflow:auto}
+.wel[hidden]{display:none}
+.wbox{background:var(--card);color:var(--ink);border-radius:22px;max-width:480px;width:100%;padding:26px 22px;display:grid;gap:14px}
+.wbox h2{font-size:30px}.wbox p{margin:0}
+.wst{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.wst b{display:block}
+.wbox a{color:var(--pri);font-weight:600}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M17 3a10 10 0 1 0 6 16A8 8 0 1 1 17 3z" fill="#ff8a63"/></svg><span data-i="brand">Bekal Ramadhan</span></div>
+  <button class="acct" id="acct"><i></i><span id="acctTxt">Tamu · di perangkat ini</span></button>
+  <div class="lang" role="group" aria-label="Language"><button id="lid" aria-pressed="true">ID</button><button id="len" aria-pressed="false">EN</button></div>
+</div></header>
+
+<div class="wel" id="wel" hidden role="dialog" aria-modal="true" aria-labelledby="welT"><div class="wbox">
+  <svg width="48" height="48" viewBox="0 0 26 26" aria-hidden="true"><path d="M17 3a10 10 0 1 0 6 16A8 8 0 1 1 17 3z" fill="#ff8a63"/></svg>
+  <h2 id="welT" data-i="brand">Bekal Ramadhan</h2>
+  <p class="mute" data-i="welIntro">Teman bersiap dari Rajab, Sya'ban, hingga Ramadhan: jadwal puasa, dzikir, sedekah subuh, tilawah, doa, dan jurnal harian, berpegang pada sunnah.</p>
+  <div class="seg" role="group" aria-label="Language" style="justify-self:start"><button id="wid" aria-pressed="true">Bahasa Indonesia</button><button id="wen" aria-pressed="false">English</button></div>
+  <div class="wst" id="wStat"><b>Kamu belum masuk</b></div>
+  <button class="btn p" id="wGoogle" style="min-height:52px;font-size:17px">Masuk dengan Google</button>
+  <label id="wNickL" style="display:grid;gap:4px;font-size:14px;font-weight:600"><span data-i="nick">Nama panggilan (opsional)</span><input id="wNick" maxlength="30"></label>
+  <button class="btn" id="wMig" hidden data-i="migrate">Pindahkan data dari perangkat ini ke akun</button>
+  <button class="btn" id="wGo" style="min-height:48px">Lanjut tanpa akun</button>
+  <button class="btn" id="wOut" hidden data-i="signOut">Keluar</button>
+  <p class="src" id="wNote"></p>
+</div></div>
+
+<style>
+.hero{background:var(--night);color:#f3efff;padding:22px 0 26px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:center}
+.hero .hd{color:#ffb79e;font-weight:600}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:8px 0 10px;font-weight:800}
+.hero p{margin:0;color:#cfc8f0;max-width:52ch}
+.count{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap}
+.count div{background:#ffffff12;border-radius:16px;padding:12px 16px}
+.count b{display:block;font-size:34px;line-height:1.1;color:#fff}.count span{font-size:14px;color:#cfc8f0}
+.sky{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.sky{order:-1;max-height:230px}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <div id="greet" style="color:#d9d2ff;font-weight:600;margin-bottom:4px"></div>
+    <div class="hd" id="hijriToday">Rajab 1448 H</div>
+    <h1 id="phaseTitle">Bersiap menyambut Ramadhan</h1>
+    <p id="phaseSub">Rajab, Sya'ban, lalu Ramadhan: latih puasa, dzikir, sedekah, dan tilawah sejak sekarang.</p>
+    <div class="count"><div><b id="cdDays">–</b><span data-i="toRamadhan">hari menuju Ramadhan</span></div><div><b id="cdPct">–</b><span data-i="todayDone">amalan hari ini</span></div></div>
+  </div>
+  <svg class="sky" viewBox="0 0 600 340" role="img" aria-label="Perjalanan Rajab, Sya'ban, Ramadhan">
+    <defs><mask id="moon"><rect width="600" height="340" fill="#fff"/><circle cx="512" cy="58" r="40" fill="#000"/></mask>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ff8a63" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a63" stop-opacity="0"/></radialGradient></defs>
+    <g fill="#fff"><circle cx="40" cy="40" r="1.6"/><circle cx="120" cy="22" r="1.2"/><circle cx="190" cy="70" r="1.8"/><circle cx="260" cy="30" r="1.1"/><circle cx="330" cy="58" r="1.5"/><circle cx="400" cy="20" r="1.3"/><circle cx="80" cy="110" r="1"/><circle cx="160" cy="140" r="1.4"/><circle cx="560" cy="150" r="1.2"/><circle cx="430" cy="110" r="1.6"/><circle cx="300" cy="120" r="1"/><circle cx="25" cy="190" r="1.3"/><circle cx="585" cy="230" r="1.1"/><circle cx="230" cy="190" r="1"/></g>
+    <circle cx="490" cy="70" r="90" fill="url(#glow)"/>
+    <circle cx="490" cy="70" r="46" fill="#ffd9c9" mask="url(#moon)"/>
+    <path d="M10 320 L70 320 L70 270 L90 270 L90 245 Q110 215 130 245 L130 270 L150 270 L150 320 L250 320 L250 280 Q300 225 350 280 L350 320 L440 320 L440 262 L452 248 L464 262 L464 320 L590 320 L590 340 L10 340Z" fill="#140e38"/>
+    <rect x="285" y="232" width="30" height="88" fill="#140e38"/><circle cx="300" cy="226" r="9" fill="#140e38"/><path d="M296 208q4-8 8 0q-4-3-8 0z" fill="#ff8a63"/>
+    <path id="arc" d="M50 250 C140 110 460 110 550 250" fill="none" stroke="#ffffff30" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10" pathLength="100"/>
+    <path id="arcDone" d="M50 250 C140 110 460 110 550 250" fill="none" stroke="#ff8a63" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+    <g id="arcMarks" font-size="15" font-weight="700" fill="#e9e3ff" text-anchor="middle"></g>
+    <circle id="youDot" r="9" fill="#fff" stroke="#ff8a63" stroke-width="4" cx="50" cy="250"/>
+  </svg>
+</div></section>
+
+<style>
+.tabs{position:sticky;top:60px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding-block:8px}
+.tabs a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;padding:10px 14px;border-radius:12px;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--pri);color:var(--bg)}
+main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.head p{margin:6px 0 0;max-width:65ch}
+.src{font-size:13px;color:var(--mute)}
+</style>
+<nav class="tabs" aria-label="Menu"><div class="wrap scroll">
+  <a href="#today" data-v="today" data-i="tToday">Hari ini</a>
+  <a href="#jurnal" data-v="jurnal" data-i="tJ">Jurnal</a>
+  <a href="#fasting" data-v="fasting" data-i="tFast">Puasa</a>
+  <a href="#dzikir" data-v="dzikir" data-i="tDz">Dzikir</a>
+  <a href="#sedekah" data-v="sedekah" data-i="tSed">Sedekah</a>
+  <a href="#quran" data-v="quran" data-i="tQ">Al-Qur'an</a>
+  <a href="#guide" data-v="guide" data-i="tG">Panduan</a>
+  <a href="#settings" data-v="settings" data-i="tS">Pengaturan</a>
+</div></nav>
+
+<main class="wrap">
+
+<style>
+.tgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.dnav{display:flex;gap:8px;align-items:center}
+.dnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chk label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer}
+.chk input{width:24px;height:24px;min-height:0;margin:2px 0 0;accent-color:var(--acc)}
+.chk b{font-weight:600}.chk label:has(input:checked){background:var(--soft);border-color:transparent}.chk label:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--acc)}
+.ring{display:flex;gap:16px;align-items:center}
+.ring svg{width:110px;height:110px;flex:none}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center;font-size:13px}
+.week i{display:block;height:60px;border-radius:10px;background:var(--soft);position:relative;overflow:hidden}
+.week i s{position:absolute;inset:auto 0 0 0;background:var(--acc)}
+.tip{border-left:4px solid var(--acc);padding:10px 14px;background:var(--soft);border-radius:0 12px 12px 0;margin-top:14px}
+.fri{background:var(--night);color:#f3efff;border-radius:18px;padding:16px 18px;margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center}
+.fri[hidden]{display:none}.fri h3{font-size:20px;color:#fff}.fri ul{margin:6px 0 0;padding-left:18px;color:#d9d2ff;font-size:14px}
+.fri .btn{background:#ff8a63;color:#1e1650;border:0}.fri .btn.ok{background:#7fd3a6}
+@media(max-width:600px){.fri{grid-template-columns:minmax(0,1fr)}}
+.dt{margin-top:14px}.dt .lbl{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.dt .lbl span{font-size:14px;font-weight:700;color:var(--acc)}.dt .lbl button{border:0;background:none;color:var(--pri);font-weight:600;min-height:44px}
+.dt .lat{font-style:italic;color:var(--mute);font-size:15px}.dt p{margin:6px 0}
+.jr{margin-top:18px}.jr h3{font-size:22px}
+.moods{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.moods button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.moods button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.jq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.jq label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.jq textarea{width:100%;min-height:96px;resize:vertical;line-height:1.5}
+</style>
+<section class="v on" id="v-today">
+  <div class="head"><div><h2 id="todayTitle">Amalan hari ini</h2><p class="mute" id="todayDate"></p></div>
+    <div class="dnav"><button id="dPrev" aria-label="Hari sebelumnya">‹</button><button id="dNext" aria-label="Hari berikutnya">›</button></div></div>
+  <div class="fri" id="friday" hidden></div>
+  <div class="tgrid">
+    <ul class="chk" id="chkList"></ul>
+    <div>
+      <div class="card"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/><text id="ringTxt" x="60" y="68" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">0%</text></svg>
+        <div><b id="ringLbl">0 dari 0</b><div class="mute" data-i="ringSub">Sedikit tapi rutin lebih dicintai Allah (HR. Bukhari 6464, Muslim 783).</div></div></div>
+        <div class="week" id="week"></div>
+      </div>
+      <div class="card dt" id="doaToday"></div>
+      <div class="tip" id="todayTip"></div>
+    </div>
+  </div>
+  <div class="card jr" id="jr">
+    <div class="head" style="margin:0"><h3 id="jrT">Jurnal hari ini</h3><span class="src" id="jStat"></span></div>
+    <div class="moods" id="moods" role="group" aria-label="Mood"></div>
+    <div class="jq" id="jQ"></div>
+  </div>
+</section>
+
+<style>
+.jl{display:grid;gap:12px}
+.jl article{display:grid;gap:6px}
+.jl .top2{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.jl .mood{font-size:13px;font-weight:700;background:var(--soft);border-radius:20px;padding:3px 10px}
+.jl dl{margin:0;display:grid;gap:6px}.jl dt{font-size:13px;color:var(--mute);font-weight:600}.jl dd{margin:0;white-space:pre-wrap}
+</style>
+<section class="v" id="v-jurnal">
+  <div class="head"><div><h2 data-i="jTab">Jurnal</h2><p class="mute" data-i="jSub">Semua catatan harianmu. Tulis setiap hari di tab Hari ini.</p></div>
+    <div class="row"><input id="jSearch" type="search" placeholder="Cari…" aria-label="Cari jurnal"><button class="btn" id="jCopy" data-i="jCopy">Salin semua</button></div></div>
+  <p class="src" id="jCopyMsg"></p>
+  <div class="jl" id="jList"></div>
+</section>
+
+<style>
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.mon{margin-bottom:22px}.mon h3{margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .wd{font-size:13px;color:var(--mute);text-align:center;font-weight:600}
+.cal button{min-height:58px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;position:relative;padding:4px 2px}
+.cal button b{font-size:16px}.cal button small{font-size:13px;color:var(--mute)}
+.cal button.sun{border-color:var(--pri);border-style:dashed}
+.cal button.pl{background:var(--soft);border:2px solid var(--pri)}
+.cal button.dn{background:var(--pri);color:var(--bg);border-color:var(--pri)}.cal button.dn small{color:inherit}
+.cal button.ux{background:transparent;border:2px solid var(--acc);color:var(--acc)}
+.cal button.rm{background:light-dark(#fff1ea,#2a1a2e)}
+.cal button.td{outline:3px solid var(--acc);outline-offset:1px}
+.cal button.warn::after{content:"!";position:absolute;top:2px;right:5px;font-weight:800;color:var(--acc);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin:10px 0 18px}
+.legend span{display:flex;gap:6px;align-items:center}.legend i{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);display:inline-block}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.stat div{background:var(--soft);border-radius:14px;padding:12px}.stat b{display:block;font-size:28px;line-height:1.1}.stat span{font-size:14px;color:var(--mute)}
+.warns{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}.warns li{font-size:14px;border-left:4px solid var(--acc);padding:6px 10px;background:var(--soft);border-radius:0 10px 10px 0}
+.qd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.qd input{width:90px}
+</style>
+<section class="v" id="v-fasting">
+  <div class="head"><div><h2 data-i="fTitle">Jadwal puasa</h2><p class="mute" data-i="fSub">Ketuk tanggal untuk menandai: rencana → sudah puasa → kosong. Di Ramadhan: sudah puasa → berhalangan (jadi utang qadha) → kosong.</p></div></div>
+  <div class="legend">
+    <span><i style="border:2px dashed var(--pri)"></i><span data-i="lgSun">Hari puasa sunnah (Senin/Kamis, Ayyamul Bidh)</span></span>
+    <span><i style="background:var(--soft);border:2px solid var(--pri)"></i><span data-i="lgPl">Rencana</span></span>
+    <span><i style="background:var(--pri)"></i><span data-i="lgDn">Sudah puasa</span></span>
+    <span><i style="border:2px solid var(--acc)"></i><span data-i="lgUx">Berhalangan</span></span>
+  </div>
+  <div class="fgrid">
+    <div id="calWrap"></div>
+    <div style="display:grid;gap:16px">
+      <div class="card"><h3 data-i="autoT">Isi jadwal otomatis</h3><p class="mute" style="margin:6px 0 12px;font-size:14px" data-i="autoS">Hanya mengisi hari mendatang di Rajab & Sya'ban. Tanda "sudah puasa" tidak diubah.</p>
+        <div class="row"><button class="btn" id="aMK" data-i="aMK">Senin & Kamis</button><button class="btn" id="aBidh" data-i="aBidh">Ayyamul Bidh</button><button class="btn" id="aDaud" data-i="aDaud">Puasa Daud</button><button class="btn" id="aClr" data-i="aClr">Hapus rencana</button></div>
+        <div class="stat"><div><b id="sPl">0</b><span data-i="sPl">hari direncanakan</span></div><div><b id="sDn">0</b><span data-i="sDn">hari sudah puasa sunnah</span></div><div><b id="sRd">0</b><span data-i="sRd">hari puasa Ramadhan</span></div><div><b id="sUx">0</b><span data-i="sUx">hari berhalangan di Ramadhan</span></div></div>
+        <ul class="warns" id="fWarn"></ul>
+      </div>
+      <div class="card"><h3 data-i="qT">Utang puasa (qadha)</h3><p class="mute" style="margin:6px 0 0;font-size:14px" data-i="qS">Utang Ramadhan lalu sebaiknya dilunasi sebelum Ramadhan berikutnya. 'Aisyah radhiyallahu 'anha mengqadha puasanya di bulan Sya'ban (HR. Bukhari 1950).</p>
+        <div class="qd"><label for="qOwe" data-i="qOwe">Jumlah utang</label><input type="number" id="qOwe" min="0" max="60" inputmode="numeric"><span data-i="days">hari</span></div>
+        <div class="qd"><button class="btn" id="qMin" aria-label="-1">−</button><b style="font-size:22px" id="qPaid">0</b><button class="btn p" id="qAdd" aria-label="+1">+1</button><span data-i="qPaid">sudah dibayar</span></div>
+        <p id="qMsg" style="margin:10px 0 0;font-weight:600"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{border:0;background:var(--card);min-height:44px;padding:0 18px;font-weight:600}.seg button[aria-pressed=true]{background:var(--pri);color:var(--bg)}
+.dz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.dz article{display:flex;flex-direction:column;gap:10px}
+.dz article.done{background:var(--soft);border-color:transparent}
+.dz .lat{font-style:italic;color:var(--mute);font-size:15px}
+.dz .foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.tap{flex:1;min-height:56px;border-radius:14px;border:0;background:var(--pri);color:var(--bg);font-weight:800;font-size:18px;transition:transform .08s}
+.tap:active{transform:scale(.97)}.done .tap{background:var(--ok)}
+.dz details summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:14px;min-height:32px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar s{display:block;height:100%;background:var(--acc)}
+</style>
+<section class="v" id="v-dzikir">
+  <div class="head"><div><h2 data-i="dzT">Dzikir pagi & petang</h2><p class="mute" data-i="dzS">Pagi: setelah Subuh hingga matahari tinggi. Petang: setelah Ashar hingga malam. Ketuk tombol setiap kali selesai membaca.</p></div>
+    <div class="dtop"><div class="seg"><button id="mP" aria-pressed="true" data-i="pagi">Pagi</button><button id="mS" aria-pressed="false" data-i="petang">Petang</button></div><button class="btn" id="dzReset" data-i="reset">Ulangi</button></div></div>
+  <div class="bar" style="margin-bottom:16px"><s id="dzBar" style="width:0"></s></div>
+  <div class="dz" id="dzList"></div>
+</section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
+@media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;gap:10px}.form .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.form label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin:12px 0 4px}
+.bars i{flex:1;background:var(--soft);border-radius:4px 4px 0 0;min-height:3px}.bars i.y{background:var(--acc)}
+.log{list-style:none;padding:0;margin:0}.log li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.log li span{flex:1}.log li button{border:0;background:none;color:var(--mute);min-width:44px;min-height:44px}
+.big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.05;color:var(--acc)}
+</style>
+<section class="v" id="v-sedekah">
+  <div class="head"><div><h2 data-i="sT">Tracker sedekah subuh</h2><p class="mute" data-i="sS">Setiap pagi dua malaikat turun; salah satunya berdoa, "Ya Allah, berilah ganti bagi orang yang berinfak" (HR. Bukhari 1442, Muslim 1010). Catatan ini hanya tersimpan di perangkatmu, untuk menjaga keikhlasan.</p></div></div>
+  <div class="sgrid">
+    <div class="card"><form class="form" id="sForm">
+      <button type="button" class="btn a" id="sQuick" style="min-height:56px;font-size:17px">Sedekah subuh hari ini</button>
+      <div class="r"><label><span data-i="amt">Jumlah</span><input type="number" id="sAmt" min="0" step="any" inputmode="decimal" required></label><label><span data-i="date">Tanggal</span><input type="date" id="sDate" required></label></div>
+      <label><span data-i="note">Catatan (opsional)</span><input type="text" id="sNote" maxlength="80"></label>
+      <button class="btn p" type="submit" data-i="save">Simpan</button>
+    </form>
+    <p class="src" style="margin:12px 0 0" data-i="sTip">Sedekah tidak harus besar: "Jagalah diri dari neraka walau dengan sebutir kurma" (HR. Bukhari 1417, Muslim 1016).</p></div>
+    <div class="card">
+      <div class="stat"><div><b id="sTot">0</b><span data-i="sTot">total musim ini</span></div><div><b id="sDays">0</b><span data-i="sDays">hari bersedekah</span></div><div><b id="sStreak">0</b><span data-i="sStreak">hari berturut-turut</span></div><div><b id="sToday">–</b><span data-i="sTodayL">hari ini</span></div></div>
+      <div class="mute" style="font-size:14px" data-i="last30">30 hari terakhir</div>
+      <div class="bars" id="sBars"></div>
+      <ul class="log" id="sLog"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="v" id="v-quran">
+  <div class="head"><div><h2 data-i="qrT">Target khatam Al-Qur'an</h2><p class="mute" data-i="qrS">Mushaf standar 604 halaman. Jibril 'alaihissalam bertadarus Al-Qur'an bersama Nabi ﷺ setiap malam Ramadhan (HR. Bukhari 6).</p></div></div>
+  <div class="sgrid">
+    <div class="card">
+      <div class="big" id="qNeed">–</div><div class="mute" data-i="perDay">halaman per hari agar target tercapai</div>
+      <div class="form" style="margin-top:16px">
+        <div class="r"><label><span data-i="kTarget">Target khatam</span><select id="qTarget"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+        <label><span data-i="kBy">Sampai</span><select id="qBy"><option value="ram" data-i="byRam">Akhir Ramadhan</option><option value="sya" data-i="bySya">Akhir Sya'ban</option></select></label></div>
+        <label><span data-i="readToday">Halaman dibaca hari ini</span><input type="number" id="qToday" min="0" max="604" inputmode="numeric"></label>
+        <div class="row"><button class="btn" data-add="1">+1</button><button class="btn" data-add="2">+2</button><button class="btn" data-add="5">+5</button><button class="btn" data-add="10">+10</button><button class="btn" data-add="20">+20</button></div>
+      </div>
+      <p class="src" style="margin:12px 0 0" data-i="qNote">Para sahabat dianjurkan tidak mengkhatamkan kurang dari 3 hari agar bisa memahami (HR. Abu Dawud 1394, Tirmidzi 2949). Tadabbur lebih utama daripada sekadar cepat.</p>
+    </div>
+    <div class="card">
+      <div class="stat"><div><b id="qRead">0</b><span data-i="qRead">halaman dibaca</span></div><div><b id="qLeft">0</b><span data-i="qLeft">halaman tersisa</span></div><div><b id="qDaysL">0</b><span data-i="qDaysL">hari tersisa</span></div><div><b id="qKh">0</b><span data-i="qKh">kali khatam</span></div></div>
+      <div class="mute" style="font-size:14px;margin-bottom:6px" id="qJuzL">Juz</div>
+      <div id="qJuz" style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gmon{margin-bottom:30px}.gmon>h3{font-size:24px;margin-bottom:4px}.gmon>p{margin:0 0 12px;max-width:70ch}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.gl .card{padding:14px 16px}.gl b{display:block;margin-bottom:4px}
+.gl .x{border-color:var(--acc);border-style:dashed}
+.gx{font-weight:700;color:var(--acc);margin:16px 0 8px}
+.doa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px}
+</style>
+<section class="v" id="v-guide">
+  <div class="head"><div><h2 data-i="gT">Panduan amalan sesuai sunnah</h2><p class="mute" data-i="gS">Setiap amalan disertai sumber haditsnya. Bagian bergaris putus-putus adalah hal yang perlu diwaspadai karena dalilnya lemah atau tidak ada tuntunannya. Jika ragu, tanyakan kepada ustadz yang terpercaya.</p></div></div>
+  <div id="guideWrap"></div>
+</section>
+
+<style>
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.set textarea{width:100%;min-height:110px;font-size:14px;font-family:ui-monospace,monospace}
+</style>
+<section class="v" id="v-settings">
+  <div class="head"><div><h2 data-i="tS">Pengaturan</h2></div></div>
+  <div class="set">
+    <div class="card form"><h3 data-i="offT">Penyesuaian tanggal Hijriah</h3><p class="mute" style="margin:0;font-size:14px" data-i="offS">Kalender dihitung dengan Umm al-Qura. Awal bulan di Indonesia ditetapkan lewat rukyat/sidang isbat, jadi bisa selisih 1 hari. Geser jika tanggal di sini berbeda dengan pengumuman setempat.</p>
+      <select id="off"><option value="-2">−2</option><option value="-1">−1</option><option value="0">0</option><option value="1">+1</option><option value="2">+2</option></select></div>
+    <div class="card form"><h3 data-i="curT">Mata uang & sedekah default</h3>
+      <div class="r"><label><span data-i="cur">Simbol</span><input id="cur" maxlength="5"></label><label><span data-i="defAmt">Nominal default</span><input type="number" id="defAmt" min="0" step="any"></label></div></div>
+    <div class="card form"><h3 data-i="bkT">Cadangan data</h3><p class="mute" style="margin:0;font-size:14px" data-i="bkS">Data tersimpan di browser ini saja. Salin kode cadangan untuk dipindah ke perangkat lain, lalu tempel di sana dan tekan Pulihkan.</p>
+      <textarea id="bk" spellcheck="false"></textarea>
+      <div class="row"><button class="btn p" id="bkCopy" data-i="copy">Salin</button><button class="btn" id="bkLoad" data-i="restore">Pulihkan</button><button class="btn" id="bkReset" data-i="resetAll">Hapus semua data</button></div>
+      <p id="bkMsg" class="src" style="margin:0"></p></div>
+    <div class="card"><h3 data-i="shT">Bagikan</h3><p class="mute" style="font-size:14px;margin:6px 0 0" data-i="shS">Setiap orang yang membuka tautan aplikasi ini punya catatan sendiri di perangkatnya. Catatanmu tidak terlihat oleh orang lain.</p></div>
+  </div>
+</section>
+</main>
+<footer style="border-top:1px solid var(--line);padding:22px 0 40px"><div class="wrap src" style="display:flex;gap:16px;flex-wrap:wrap"><span>Bekal Ramadhan · open source (MIT)</span><a href="privacy.html">Kebijakan privasi / Privacy</a><a href="https://github.com/" id="ghLink">GitHub</a></div></footer>
+
+<script src="config.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</body>
+</html>
