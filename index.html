@@ -23,6 +23,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}.btn.p{background:var(--pri);color:var(--bg);border-color:var(--pri)}.btn.a{background:var(--acc);color:#fff;border-color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .scroll{overflow-x:auto}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -85,7 +86,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
     <div class="hd" id="hijriToday">Rajab 1448 H</div>
     <h1 id="phaseTitle">Bersiap menyambut Ramadhan</h1>
     <p id="phaseSub">Rajab, Sya'ban, lalu Ramadhan: latih puasa, dzikir, sedekah, dan tilawah sejak sekarang.</p>
-    <div class="count"><div><b id="cdDays">–</b><span data-i="toRamadhan">hari menuju Ramadhan</span></div><div><b id="cdPct">–</b><span data-i="todayDone">amalan hari ini</span></div></div>
+    <div class="count"><div><b id="cdDays">–</b><span data-i="toRamadhan">hari menuju Ramadhan</span></div><div><b id="cdPct">–</b><span data-i="strkHero">hari beruntun</span></div></div>
   </div>
   <svg class="sky" viewBox="0 0 600 340" role="img" aria-label="Perjalanan Rajab, Sya'ban, Ramadhan">
     <defs><mask id="moon"><rect width="600" height="340" fill="#fff"/><circle cx="512" cy="58" r="40" fill="#000"/></mask>
@@ -135,6 +136,7 @@ main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
   <a href="#fasting" data-v="fasting"><span aria-hidden="true">🌙</span>&nbsp;<span data-i="tFast">Puasa</span></a>
   <a href="#sedekah" data-v="sedekah"><span aria-hidden="true">💝</span>&nbsp;<span data-i="tSed">Sedekah</span></a>
   <a href="#quran" data-v="quran"><span aria-hidden="true">📖</span>&nbsp;<span data-i="tQ">Al-Qur'an</span></a>
+  <a href="#riwayat" data-v="riwayat"><span aria-hidden="true">📈</span>&nbsp;<span data-i="tHist">Riwayat</span></a>
   <a href="#guide" data-v="guide"><span aria-hidden="true">📚</span>&nbsp;<span data-i="tG">Panduan</span></a>
   <a href="#settings" data-v="settings"><span aria-hidden="true">⚙️</span>&nbsp;<span data-i="tS">Pengaturan</span></a>
 </div></nav>
@@ -146,6 +148,7 @@ main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
   <button id="moreBtn" aria-expanded="false" aria-controls="more"><span class="e" aria-hidden="true">☰</span><span data-i="tMore">Lainnya</span></button>
 </nav>
 <div class="more" id="more" hidden><div class="msheet" role="menu">
+  <a href="#riwayat" data-v="riwayat" role="menuitem"><span class="e" aria-hidden="true">📈</span><span data-i="tHist">Riwayat</span></a>
   <a href="#fasting" data-v="fasting" role="menuitem"><span class="e" aria-hidden="true">🌙</span><span data-i="tFast">Puasa</span></a>
   <a href="#sedekah" data-v="sedekah" role="menuitem"><span class="e" aria-hidden="true">💝</span><span data-i="tSed">Sedekah</span></a>
   <a href="#quran" data-v="quran" role="menuitem"><span class="e" aria-hidden="true">📖</span><span data-i="tQ">Al-Qur'an</span></a>
@@ -275,6 +278,32 @@ main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
 .jl .mood{font-size:13px;font-weight:700;background:var(--soft);border-radius:20px;padding:3px 10px}
 .jl dl{margin:0;display:grid;gap:6px}.jl dt{font-size:13px;color:var(--mute);font-weight:600}.jl dd{margin:0;white-space:pre-wrap}
 </style>
+<style>
+.wr .wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.wr .msg{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:16px;margin:14px 0}
+.wr .msg .e{font-size:40px;line-height:1}.wr .msg b{font-size:20px;display:block}.wr .msg p{margin:4px 0 0}
+.wst2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.wst2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wst2 div{border:1px solid var(--line);border-radius:14px;padding:12px}.wst2 .e{font-size:22px}.wst2 b{display:block;font-size:24px;line-height:1.15;margin-top:4px}.wst2 span{font-size:13px;color:var(--mute)}
+.wbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:130px;margin:18px 0 6px}
+.wbars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:12px;color:var(--mute)}
+.wbars i{width:100%;border-radius:8px 8px 4px 4px;background:var(--pri);min-height:4px}.wbars i.z{background:var(--line)}
+.wbars b{font-size:12px;color:var(--ink)}
+.cmp{font-weight:700;margin:8px 0 0}.hq{font-size:14px;color:var(--mute);margin:10px 0 0;font-style:italic}
+.hcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.hcal .wd{font-size:12px;color:var(--mute);text-align:center;font-weight:700}
+.hcal button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}
+.hcal button b{font-size:15px}.hcal button small{font-size:11px;opacity:.8}
+.hcal .l1{background:light-dark(#e3dcff,#2c2361)}.hcal .l2{background:light-dark(#c3b6ff,#3f338a)}.hcal .l3{background:light-dark(#9583ee,#5b4bbf);color:#fff}.hcal .l4{background:var(--pri);color:var(--bg)}
+.hcal .td{outline:3px solid var(--acc);outline-offset:1px}.hcal button:disabled{opacity:.35;cursor:default}
+.hleg{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);margin-top:10px}.hleg i{width:16px;height:16px;border-radius:4px;border:1px solid var(--line)}
+</style>
+<section class="v" id="v-riwayat">
+  <div class="head"><div><h2 data-i="hT">Riwayat & laporan pekanan</h2><p class="mute" data-i="hS">Lihat kembali usahamu.</p></div></div>
+  <div class="card wr" id="wrCard"></div>
+  <div class="card" id="calHist" style="margin-top:16px"></div>
+</section>
+
 <section class="v" id="v-jurnal">
   <div class="card jr" id="jr">
     <div class="head" style="margin:0 0 4px"><h2 id="jrT" style="font-size:24px">Jurnal hari ini</h2>

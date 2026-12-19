@@ -12,6 +12,7 @@ Teman bersiap menyambut Ramadhan sejak Rajab dan Sya'ban, dan menemani selama Ra
 - **Hari ini:** checklist amalan harian yang menyesuaikan bulan (Rajab, Sya'ban, Ramadhan, 10 malam terakhir), doa hari ini, dan pengingat Al-Kahfi setiap Jumat.
 - **Atur amalan:** sembunyikan amalan bawaan dan tambahkan amalan sendiri (setiap hari, sebelum Ramadhan, saat Ramadhan, atau hari tertentu).
 - **Tarawih:** catat tiap malam Ramadhan (11 atau 23 rakaat atau jumlah lain, di masjid atau rumah, bersama imam sampai selesai), dengan rekap 30 malam.
+- **Riwayat & laporan pekanan:** kalender amalan per bulan (ketuk tanggal untuk membuka checklist hari itu) dan laporan mingguan berisi hari aktif, amalan, puasa, sedekah, tilawah, dzikir, dan jurnal, dengan pesan apresiasi.
 - **Jurnal:** pilih suasana hati dengan emoji, jawab satu pertanyaan refleksi per hari (khusus Ramadhan saat Ramadhan), lalu tekan Simpan. Riwayat bisa dicari dan disalin.
 - **Puasa:** kalender Rajab sampai Ramadhan yang menandai Senin/Kamis dan Ayyamul Bidh, isi jadwal otomatis (Senin-Kamis, Ayyamul Bidh, Daud), peringatan puasa Jumat sendirian dan mendahului Ramadhan, serta penghitung utang qadha.
 - **Dzikir pagi & petang:** teks Arab, latin, arti, sumber, dan tombol penghitung.

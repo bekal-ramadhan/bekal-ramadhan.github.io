@@ -93,7 +93,7 @@ const sunnahDay=x=>x&&x.hm!==9&&((x.d.getDay()===1||x.d.getDay()===4)||(x.hd>=13
 const promptsFor=k=>{const x=infoOf(k);let p=x&&x.hm===9?[...JP.ram]:[...JP.base];if(x&&x.hm===9&&x.hd>=20)p=p.concat(JP.last);return p.concat(JP.note)};
 
 /* ---------- view routing ---------- */
-const VIEWS=["home","today","jurnal","fasting","dzikir","sedekah","quran","guide","settings"];
+const VIEWS=["home","today","jurnal","riwayat","fasting","dzikir","sedekah","quran","guide","settings"];
 let curView="";
 const moreEl=document.getElementById("more"),moreBtn=document.getElementById("moreBtn");
 function closeMore(){moreEl.hidden=true;moreBtn.setAttribute("aria-expanded","false")}
@@ -106,8 +106,8 @@ function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"home";
   for(const x of VIEWS)document.getElementById("v-"+x).classList.toggle("on",x===v);
   document.getElementById("hero").hidden=v!=="home";
   document.querySelectorAll(".tabs a,.bnav a,.msheet a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  moreBtn.classList.toggle("in",["fasting","sedekah","quran","guide","settings"].includes(v));
-  closeMore();if(v==="home")renderHome();if(v==="jurnal")renderJr();if(v==="dzikir")renderDz()}
+  moreBtn.classList.toggle("in",["riwayat","fasting","sedekah","quran","guide","settings"].includes(v));
+  closeMore();if(v==="home")renderHome();if(v==="jurnal")renderJr();if(v==="dzikir")renderDz();if(v==="riwayat")renderHist()}
 addEventListener("hashchange",()=>{route();scrollTo({top:0})});
 let toastT;
 function toast(m){const el=document.getElementById("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},3000)}
@@ -237,7 +237,7 @@ function renderToday(){const k=viewKey,d=fromKey(k),r=dayRec(k),x=infoOf(k),h=hi
   document.getElementById("chkList").innerHTML=[["pagi","gPagi"],["day","gDay"],["malam","gMalam"]].filter(([g])=>grp[g].length).map(([g,l])=>`<div class="grp">${esc(t(l))}</div><ul class="chk">${grp[g].map(i=>{const s=hintFor(i,k,x,d,qn);
     return`<li><label><input type="checkbox" data-c="${i.id}" ${r.c[i.id]?"checked":""}><span style="display:flex;gap:10px;align-items:flex-start"><span class="em" aria-hidden="true">${ITEM_EMO[i.id]||(i.cu?"📌":"•")}</span><span><b>${esc(L(i.t))}</b>${s?`<span class="hint">${esc(s)}</span>`:""}</span></span></label></li>`}).join("")}</ul>`).join("");
   const done=it.filter(i=>r.c[i.id]).length,p=it.length?Math.round(done/it.length*100):0;
-  document.getElementById("pLbl").textContent=done+" "+t("of")+" "+it.length;document.getElementById("pPct").textContent=p+"%";document.getElementById("pBar").style.width=p+"%";
+  document.getElementById("pLbl").textContent=done+" "+t("of")+" "+it.length;document.getElementById("pPct").textContent=it.length&&done===it.length?t("allOk"):fill(t("left"),{n:it.length-done});document.getElementById("pBar").style.width=p+"%";
   renderTw();if(!document.getElementById("cust").hidden)renderCust()}
 document.getElementById("chkList").addEventListener("change",e=>{const id=e.target.dataset.c;if(!id)return;const before=pctFor(viewKey),r=dayRec(viewKey);if(e.target.checked)r.c[id]=1;else delete r.c[id];
   if(id==="fast"||id==="rfast"){const x=infoOf(viewKey);if(x){if(e.target.checked)S.fast[viewKey]=2;else if(S.fast[viewKey]===2)delete S.fast[viewKey];}}
@@ -301,12 +301,12 @@ function renderDzMode(){}
 /* ---------- home ---------- */
 function streakDays(){let n=0,d=today();if(!(pctFor(keyOf(d))>0))d=add(d,-1);for(let i=0;i<400&&pctFor(keyOf(d))>0;i++){n++;d=add(d,-1)}return n}
 function renderProg(){const k=keyOf(today()),r=S.days[k]||{c:{}},it=itemsFor(k),done=it.filter(i=>r.c[i.id]).length,p=it.length?Math.round(done/it.length*100):0,st=streakDays();
-  document.getElementById("cdPct").textContent=p+"%";
-  const wk=[];for(let i=6;i>=0;i--){const dd=add(today(),-i),v=Math.round(pctFor(keyOf(dd))*100);wk.push(`<div><i title="${v}%"><s style="height:${v}%"></s></i>${esc(t("mon")[(dd.getDay()+6)%7])}</div>`)}
+  document.getElementById("cdPct").textContent=st;
+  const wk=[];for(let i=6;i>=0;i--){const dd=add(today(),-i),v=Math.round(pctFor(keyOf(dd))*100),c=doneCount(keyOf(dd));wk.push(`<div><i title="${c}"><s style="height:${v}%"></s></i>${esc(t("mon")[(dd.getDay()+6)%7])}</div>`)}
   document.getElementById("progCard").innerHTML=`<h3><span>📊 ${esc(t("progT"))}</span><a class="link" href="#today" style="text-decoration:none;display:flex;align-items:center">${esc(t("goList"))} ›</a></h3>
-  <div class="row2"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--soft)" stroke-width="14"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">${p}%</text></svg>
+  <div class="row2"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--soft)" stroke-width="14"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor">${done}/${it.length}</text></svg>
   <div><b>${done} ${esc(t("of"))} ${it.length}</b><div class="mute" style="font-size:14px">${esc(t("ringSub"))}</div><span class="streak">${esc(st?fill(t("streak"),{n:st}):t("streak0"))}</span></div></div>
-  <div class="week">${wk.join("")}</div>`}
+  <div class="week">${wk.join("")}</div><a class="btn" href="#riwayat" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:14px">${esc(t("seeHist"))}</a>`}
 function renderTiles(){const k=keyOf(today()),r=S.days[k]||{c:{},dz:{}},x=infoOf(k),tl=[];
   const m=dzAuto(),dzi=DZ.filter(d=>d.m==="b"||d.m===m),dzd=dzi.filter(d=>((r.dz||{})[m+d.id]||0)>=d.n).length;
   tl.push({e:m==="p"?"🌅":"🌇",t:t(m==="p"?"tDzP":"tDzS"),s:fill(t("tDone"),{a:dzd,b:dzi.length}),href:"#dzikir",dzm:m,ok:dzd===dzi.length});
@@ -336,6 +336,49 @@ function renderInst(){const el=document.getElementById("instCard"),sa=matchMedia
 document.getElementById("instCard").addEventListener("click",async e=>{if(!e.target.closest("#instBtn")||!deferredPrompt)return;deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(_){}deferredPrompt=null;renderInst()});
 function renderHome(){renderFri();renderPt();renderProg();renderTiles();renderDoa();renderInst();
   const x=infoOf(keyOf(today())),ph=x&&x.hm===9&&x.hd>=21?"last":phaseKey();document.getElementById("todayTip").textContent="💡 "+(t("tips")[ph]||t("tips").pre)}
+
+
+/* ---------- history & weekly report ---------- */
+const doneCount=k=>{const r=S.days[k];return r&&r.c?Object.values(r.c).filter(Boolean).length:0};
+function dzSessions(k){const r=S.days[k];if(!r||!r.dz)return 0;let n=0;for(const m of["p","s"]){const it=DZ.filter(d=>d.m==="b"||d.m===m);if(it.every(d=>(r.dz[m+d.id]||0)>=d.n))n++}return n}
+function dayStats(k){const c=doneCount(k),sd=S.sed.filter(e=>e.k===k).reduce((a,e)=>a+e.a,0),pg=+S.q.log[k]||0,dz=dzSessions(k),je=J[k],jr=!!(je&&(je.mood||Object.values(je.a||{}).some(v=>v)));
+  const tw=Object.values(S.tw||{}).filter(e=>e&&e.r&&e.k===k).length;
+  return{k,c,sd,pg,dz,jr,tw,fast:S.fast[k]===2?1:0,act:c>0||sd>0||pg>0||dz>0||jr}}
+function weekKeys(off){const t0=today(),mon=add(t0,-((t0.getDay()+6)%7)+off*7);return Array.from({length:7},(_,i)=>keyOf(add(mon,i)))}
+function sumStats(ks){const d=ks.map(dayStats);const s=f=>d.reduce((a,x)=>a+x[f],0);
+  return{d,act:d.filter(x=>x.act).length,c:s("c"),fast:s("fast"),sd:s("sd"),sdD:d.filter(x=>x.sd>0).length,pg:s("pg"),dz:s("dz"),tw:s("tw"),jr:d.filter(x=>x.jr).length}}
+let wkOff=0,hmOff=0;
+function renderWeek(){const ks=weekKeys(wkOff),W=sumStats(ks),P=sumStats(weekKeys(wkOff-1)),tk=keyOf(today());
+  const a=W.act,lvl=a===0?0:a<=2?1:a<=4?2:a<=6?3:4,M=t("wkM")[lvl];
+  const f=d=>gfmt(fromKey(d),{day:"numeric",month:"short"}),range=f(ks[0])+" – "+f(ks[6]);
+  const best=W.d.reduce((b,x)=>x.c>b.c?x:b,{c:0});
+  const diffN=W.c-P.c,cmp=(P.c||W.c)?(diffN>0?fill(t("wkUp"),{n:diffN}):diffN<0?fill(t("wkDown"),{n:-diffN}):t("wkSame")):"";
+  const mx=Math.max(1,...W.d.map(x=>x.c));
+  const stats=[["🗓️",a+"/7",t("wkAct")],["✅",W.c,t("wkChk")],["🌙",W.fast,t("wkFast")],["💝",W.sd?money(W.sd):"–",t("wkSed")+(W.sdD?" · "+W.sdD+"×":"")],["📖",W.pg,t("wkPg")],["📿",W.dz,t("wkDz")],["📝",W.jr,t("wkJr")]];
+  if(W.tw)stats.push(["🌃",W.tw,t("wkTw")]);
+  document.getElementById("wrCard").innerHTML=`<div class="wtop"><h3 style="font-size:20px">📬 ${esc(t("wkT"))}: ${esc(range)}</h3>
+   <div class="dnav"><button id="wkPrev" aria-label="${esc(t("wkPrev"))}">‹</button><button id="wkNext" aria-label="${esc(t("wkNext"))}" ${wkOff>=0?"disabled":""}>›</button></div></div>
+  <div class="msg"><span class="e" aria-hidden="true">${M[0]}</span><div><b>${esc(M[1])}</b><p>${esc(M[2])}</p></div></div>
+  <div class="wst2">${stats.map(s=>`<div><span class="e" aria-hidden="true">${s[0]}</span><b>${esc(String(s[1]))}</b><span>${esc(s[2])}</span></div>`).join("")}</div>
+  <div class="wbars" aria-hidden="true">${W.d.map(x=>`<div><b>${x.c||""}</b><i class="${x.c?"":"z"}" style="height:${Math.max(4,x.c/mx*100)}%"></i>${esc(t("mon")[(fromKey(x.k).getDay()+6)%7])}${x.k===tk?" •":""}</div>`).join("")}</div>
+  ${best.c?`<p class="cmp" style="font-weight:600">🏅 ${esc(fill(t("wkBest"),{d:gfmt(fromKey(best.k),{weekday:"long"}),n:best.c}))}</p>`:""}
+  ${cmp?`<p class="cmp">${esc(cmp)}</p>`:""}<p class="hq">${esc(t("wkHadith"))}</p>`}
+function renderHCal(){const t0=today(),m0=new Date(t0.getFullYear(),t0.getMonth()+hmOff,1,12),y=m0.getFullYear(),mo=m0.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(m0.getDay()+6)%7,tk=keyOf(t0);
+  let cells="";for(let i=0;i<lead;i++)cells+="<div></div>";
+  for(let dd=1;dd<=n;dd++){const d=new Date(y,mo,dd,12),k=keyOf(d),c=doneCount(k),h=hij(d),fut=d>t0,lv=c===0?"":c<=3?"l1":c<=6?"l2":c<=9?"l3":"l4";
+    cells+=`<button data-hk="${k}" class="${lv}${k===tk?" td":""}" ${fut?"disabled":""} aria-label="${esc(gfmt(d,{weekday:"long",day:"numeric",month:"long"}))}: ${c}"><b>${dd}</b><small>${h.d}</small></button>`}
+  const h1=hij(new Date(y,mo,1,12)),h2=hij(new Date(y,mo,n,12)),hm=t("hm");
+  document.getElementById("calHist").innerHTML=`<div class="wtop" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3 style="font-size:20px">🗓️ ${esc(gfmt(m0,{month:"long",year:"numeric"}))}</h3><div class="src">${esc(hm[h1.m-1]+(h1.m!==h2.m?" – "+hm[h2.m-1]:"")+" "+h2.y+" H")}</div></div>
+   <div class="dnav"><button id="hmPrev" aria-label="${esc(t("calPrev"))}">‹</button><button id="hmNext" aria-label="${esc(t("calNext"))}" ${hmOff>=0?"disabled":""}>›</button></div></div>
+  <div class="hcal">${t("mon").map(w=>`<div class="wd">${esc(w)}</div>`).join("")}${cells}</div>
+  <div class="hleg">${esc(t("calLeg"))} <i></i><i class="l1" style="background:light-dark(#e3dcff,#2c2361)"></i><i style="background:light-dark(#c3b6ff,#3f338a)"></i><i style="background:light-dark(#9583ee,#5b4bbf)"></i><i style="background:var(--pri)"></i> ${esc(t("calLeg2"))}</div>`}
+function renderHist(){if(!document.getElementById("wrCard"))return;renderWeek();renderHCal()}
+document.getElementById("v-riwayat").addEventListener("click",e=>{
+  if(e.target.closest("#wkPrev")){wkOff--;renderWeek();document.getElementById("wkPrev").focus()}
+  if(e.target.closest("#wkNext")&&wkOff<0){wkOff++;renderWeek();document.getElementById(wkOff<0?"wkNext":"wkPrev").focus()}
+  if(e.target.closest("#hmPrev")){hmOff--;renderHCal();document.getElementById("hmPrev").focus()}
+  if(e.target.closest("#hmNext")&&hmOff<0){hmOff++;renderHCal();document.getElementById(hmOff<0?"hmNext":"hmPrev").focus()}
+  const d=e.target.closest("[data-hk]");if(d&&!d.disabled){viewKey=d.dataset.hk;location.hash="today";renderToday()}});
 
 /* ---------- tarawih ---------- */
 function renderTw(){const k=viewKey,n=twNight(k),el=document.getElementById("twCard");if(!n){el.hidden=true;return}el.hidden=false;
@@ -554,7 +597,7 @@ function applyLang(){document.documentElement.lang=S.lang;document.querySelector
   document.getElementById("lid").setAttribute("aria-pressed",S.lang==="id");document.getElementById("len").setAttribute("aria-pressed",S.lang==="en");document.title=t("brand")}
 document.getElementById("lid").onclick=()=>{S.lang="id";save();renderAll()};document.getElementById("len").onclick=()=>{S.lang="en";save();renderAll()};
 
-function renderAll(){applyLang();renderAcct();renderHero();renderToday();renderHome();renderJr();renderJList();renderFast();renderDz();renderSed();renderQ();renderGuide();renderSet()}
+function renderAll(){applyLang();renderAcct();renderHero();renderToday();renderHome();renderJr();renderJList();renderHist();renderFast();renderDz();renderSed();renderQ();renderGuide();renderSet()}
 {const gl=document.getElementById("ghLink");if(CFG.repoUrl&&/^https:\/\//.test(CFG.repoUrl))gl.href=CFG.repoUrl;else gl.hidden=true}
 if(!HF){document.getElementById("phaseSub").textContent="Browser ini tidak mendukung kalender Hijriah. / This browser lacks Hijri calendar support."}
 else{build();renderAll();route();if(!lsGet(SEEN))openWel();connect();if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}

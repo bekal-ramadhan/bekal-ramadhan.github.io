@@ -234,3 +234,31 @@ const ITEM_GRP={sahur:"pagi",dzp:"pagi",sed:"pagi",dhuha:"pagi",dzs:"malam",ifta
 const CITIES=[["Banda Aceh",5.5483,95.3238,7],["Medan",3.5952,98.6722,7],["Padang",-0.9471,100.4172,7],["Pekanbaru",0.5071,101.4478,7],["Batam",1.0456,104.0305,7],["Tanjungpinang",0.9186,104.4554,7],["Jambi",-1.6101,103.6131,7],["Bengkulu",-3.8004,102.2655,7],["Palembang",-2.9761,104.7754,7],["Pangkalpinang",-2.1291,106.109,7],["Bandar Lampung",-5.4292,105.2613,7],["Serang",-6.12,106.1503,7],["Tangerang",-6.1783,106.6319,7],["Jakarta",-6.2088,106.8456,7],["Bekasi",-6.2383,106.9756,7],["Depok",-6.4025,106.7942,7],["Bogor",-6.595,106.8166,7],["Bandung",-6.9175,107.6191,7],["Cirebon",-6.732,108.5523,7],["Semarang",-6.9667,110.4167,7],["Yogyakarta",-7.7956,110.3695,7],["Solo",-7.5755,110.8243,7],["Surabaya",-7.2575,112.7521,7],["Malang",-7.9666,112.6326,7],["Pontianak",-0.0263,109.3425,7],["Palangka Raya",-2.2161,113.9135,7],
  ["Banjarmasin",-3.3194,114.5908,8],["Balikpapan",-1.2379,116.8529,8],["Samarinda",-0.5022,117.1536,8],["Tarakan",3.3,117.6333,8],["Denpasar",-8.65,115.2167,8],["Mataram",-8.5833,116.1167,8],["Kupang",-10.1772,123.607,8],["Makassar",-5.1477,119.4327,8],["Palu",-0.8917,119.8707,8],["Kendari",-3.9985,122.513,8],["Gorontalo",0.5435,123.0568,8],["Manado",1.4748,124.8421,8],
  ["Ambon",-3.6954,128.1814,9],["Ternate",0.7893,127.3758,9],["Sorong",-0.8762,131.2558,9],["Jayapura",-2.5337,140.7181,9],["Kuala Lumpur",3.139,101.6869,8],["Singapura / Singapore",1.3521,103.8198,8]];
+
+/* ---------- v3: history & weekly report ---------- */
+Object.assign(I.id,{tHist:"Riwayat",hT:"Riwayat & laporan pekanan",hS:"Lihat kembali usahamu. Ketuk tanggal di kalender untuk membuka checklist hari itu.",
+ wkT:"Laporan pekan",wkPrev:"Pekan sebelumnya",wkNext:"Pekan berikutnya",wkThis:"Pekan ini",
+ wkAct:"hari aktif",wkChk:"amalan dicentang",wkFast:"hari puasa",wkSed:"sedekah",wkPg:"halaman tilawah",wkDz:"sesi dzikir",wkTw:"malam tarawih",wkJr:"hari menulis jurnal",
+ wkUp:"↑ {n} amalan lebih banyak dari pekan sebelumnya",wkSame:"Sama seperti pekan sebelumnya. Terus jaga ya!",wkDown:"Pekan sebelumnya {n} amalan lebih banyak. Tidak apa-apa, yang penting tetap jalan.",
+ wkBest:"Hari terbaik: {d} ({n} amalan)",
+ wkM:[["🤍","Pekan baru, kesempatan baru","Mulai dari satu amalan kecil hari ini. Allah mencintai amal yang rutin walau sedikit."],
+  ["✨","Setiap langkah kecil dihitung","Kamu sudah memulai. Yuk tambah satu hari lagi pekan depan."],
+  ["🌱","Alhamdulillah, langkahmu terus tumbuh","Kamu hadir beberapa hari pekan ini. Pertahankan dan pelan-pelan tambah."],
+  ["💪","Hebat, kamu hampir selalu hadir!","Konsistensimu pekan ini patut disyukuri. Semoga Allah menerima amalmu."],
+  ["🌟","MasyaAllah, tujuh hari penuh!","Kamu konsisten setiap hari pekan ini. Semoga istiqamah dan diterima Allah."]],
+ wkHadith:"\"Amal yang paling dicintai Allah adalah yang paling rutin, walaupun sedikit.\" (HR. Bukhari 6464, Muslim 783)",
+ calT:"Kalender amalan",calLeg:"Sedikit",calLeg2:"Banyak",calPrev:"Bulan sebelumnya",calNext:"Bulan berikutnya",
+ seeHist:"📈 Riwayat & laporan pekanan",left:"{n} lagi",allOk:"Tuntas 🎉",strkHero:"hari beruntun"});
+Object.assign(I.en,{tHist:"History",hT:"History & weekly report",hS:"Look back at your effort. Tap a date on the calendar to open that day's checklist.",
+ wkT:"Weekly report",wkPrev:"Previous week",wkNext:"Next week",wkThis:"This week",
+ wkAct:"active days",wkChk:"deeds ticked",wkFast:"fasting days",wkSed:"charity",wkPg:"pages recited",wkDz:"dhikr sessions",wkTw:"taraweeh nights",wkJr:"journal days",
+ wkUp:"↑ {n} more deeds than the week before",wkSame:"Same as the week before. Keep it up!",wkDown:"The week before had {n} more deeds. That's okay, what matters is that you keep going.",
+ wkBest:"Best day: {d} ({n} deeds)",
+ wkM:[["🤍","A new week, a new chance","Start with one small deed today. Allah loves deeds that are consistent, even if small."],
+  ["✨","Every small step counts","You've started. Try adding one more day next week."],
+  ["🌱","Alhamdulillah, you're growing","You showed up several days this week. Keep it and slowly add more."],
+  ["💪","Great, you showed up almost every day!","Your consistency this week is something to be grateful for. May Allah accept your deeds."],
+  ["🌟","MashaAllah, all seven days!","You were consistent every day this week. May you stay steadfast and may Allah accept it."]],
+ wkHadith:"\"The deeds most beloved to Allah are the most consistent, even if small.\" (Bukhari 6464, Muslim 783)",
+ calT:"Deeds calendar",calLeg:"Few",calLeg2:"Many",calPrev:"Previous month",calNext:"Next month",
+ seeHist:"📈 History & weekly report",left:"{n} to go",allOk:"All done 🎉",strkHero:"day streak"});
