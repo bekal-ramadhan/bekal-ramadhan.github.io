@@ -8,10 +8,11 @@ Teman bersiap menyambut Ramadhan sejak Rajab dan Sya'ban, dan menemani selama Ra
 
 ## Fitur
 
+- **Beranda:** jadwal sholat dengan hitung mundur imsak dan berbuka (metode Kemenag, pilih kota atau pakai lokasi), progres dan rangkaian hari beruntun, aksi cepat, dan doa harian yang bisa digeser maju-mundur.
 - **Hari ini:** checklist amalan harian yang menyesuaikan bulan (Rajab, Sya'ban, Ramadhan, 10 malam terakhir), doa hari ini, dan pengingat Al-Kahfi setiap Jumat.
 - **Atur amalan:** sembunyikan amalan bawaan dan tambahkan amalan sendiri (setiap hari, sebelum Ramadhan, saat Ramadhan, atau hari tertentu).
 - **Tarawih:** catat tiap malam Ramadhan (11 atau 23 rakaat atau jumlah lain, di masjid atau rumah, bersama imam sampai selesai), dengan rekap 30 malam.
-- **Jurnal:** suasana hati dan pertanyaan refleksi harian, dengan pertanyaan khusus Ramadhan. Bisa dicari dan disalin semuanya.
+- **Jurnal:** pilih suasana hati dengan emoji, jawab satu pertanyaan refleksi per hari (khusus Ramadhan saat Ramadhan), lalu tekan Simpan. Riwayat bisa dicari dan disalin.
 - **Puasa:** kalender Rajab sampai Ramadhan yang menandai Senin/Kamis dan Ayyamul Bidh, isi jadwal otomatis (Senin-Kamis, Ayyamul Bidh, Daud), peringatan puasa Jumat sendirian dan mendahului Ramadhan, serta penghitung utang qadha.
 - **Dzikir pagi & petang:** teks Arab, latin, arti, sumber, dan tombol penghitung.
 - **Sedekah subuh:** catat sekali ketuk, total, hari berturut-turut, grafik 30 hari.

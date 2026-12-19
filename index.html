@@ -76,9 +76,10 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .count div{background:#ffffff12;border-radius:16px;padding:12px 16px}
 .count b{display:block;font-size:34px;line-height:1.1;color:#fff}.count span{font-size:14px;color:#cfc8f0}
 .sky{width:100%;height:auto;display:block}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.sky{order:-1;max-height:230px}}
+@media(max-width:760px){.hero{padding:14px 0 20px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:6px}.sky{order:-1;max-height:150px}.hero h1{font-size:30px}.count b{font-size:26px}}
+.hero[hidden]{display:none}
 </style>
-<section class="hero"><div class="wrap">
+<section class="hero" id="hero"><div class="wrap">
   <div>
     <div id="greet" style="color:#d9d2ff;font-weight:600;margin-bottom:4px"></div>
     <div class="hd" id="hijriToday">Rajab 1448 H</div>
@@ -106,21 +107,52 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .tabs .wrap{display:flex;gap:6px;padding-block:8px}
 .tabs a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;padding:10px 14px;border-radius:12px;min-height:44px;display:flex;align-items:center}
 .tabs a[aria-current=page]{background:var(--pri);color:var(--bg)}
+.bnav{display:none}
+@media(max-width:760px){.tabs{display:none}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #1e165014}
+ .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:0;background:none;text-decoration:none;color:var(--mute);font-size:12px;font-weight:700;border-radius:14px}
+ .bnav .e{font-size:22px;line-height:1}
+ .bnav [aria-current=page],.bnav button[aria-expanded=true]{color:var(--pri);background:var(--soft)}}
+.more{position:fixed;inset:0;z-index:9;background:#110d2466;display:flex;align-items:flex-end;justify-content:center}
+.more[hidden]{display:none}
+.msheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:14px 14px calc(90px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.msheet a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:16px;background:var(--soft);text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+.msheet .e{font-size:28px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));z-index:12;background:var(--night);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;box-shadow:0 10px 30px #0004;max-width:min(92vw,480px);text-align:center;animation:tin .25s ease}
+@media(max-width:760px){.toast{bottom:calc(88px + env(safe-area-inset-bottom))}}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
 main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
 .head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
 .head p{margin:6px 0 0;max-width:65ch}
 .src{font-size:13px;color:var(--mute)}
 </style>
 <nav class="tabs" aria-label="Menu"><div class="wrap scroll">
-  <a href="#today" data-v="today" data-i="tToday">Hari ini</a>
-  <a href="#jurnal" data-v="jurnal" data-i="tJ">Jurnal</a>
-  <a href="#fasting" data-v="fasting" data-i="tFast">Puasa</a>
-  <a href="#dzikir" data-v="dzikir" data-i="tDz">Dzikir</a>
-  <a href="#sedekah" data-v="sedekah" data-i="tSed">Sedekah</a>
-  <a href="#quran" data-v="quran" data-i="tQ">Al-Qur'an</a>
-  <a href="#guide" data-v="guide" data-i="tG">Panduan</a>
-  <a href="#settings" data-v="settings" data-i="tS">Pengaturan</a>
+  <a href="#home" data-v="home"><span aria-hidden="true">🏠</span>&nbsp;<span data-i="tHome">Beranda</span></a>
+  <a href="#today" data-v="today"><span aria-hidden="true">✅</span>&nbsp;<span data-i="tToday">Amalan</span></a>
+  <a href="#jurnal" data-v="jurnal"><span aria-hidden="true">📝</span>&nbsp;<span data-i="tJ">Jurnal</span></a>
+  <a href="#dzikir" data-v="dzikir"><span aria-hidden="true">📿</span>&nbsp;<span data-i="tDz">Dzikir</span></a>
+  <a href="#fasting" data-v="fasting"><span aria-hidden="true">🌙</span>&nbsp;<span data-i="tFast">Puasa</span></a>
+  <a href="#sedekah" data-v="sedekah"><span aria-hidden="true">💝</span>&nbsp;<span data-i="tSed">Sedekah</span></a>
+  <a href="#quran" data-v="quran"><span aria-hidden="true">📖</span>&nbsp;<span data-i="tQ">Al-Qur'an</span></a>
+  <a href="#guide" data-v="guide"><span aria-hidden="true">📚</span>&nbsp;<span data-i="tG">Panduan</span></a>
+  <a href="#settings" data-v="settings"><span aria-hidden="true">⚙️</span>&nbsp;<span data-i="tS">Pengaturan</span></a>
 </div></nav>
+<nav class="bnav" aria-label="Menu utama">
+  <a href="#home" data-v="home"><span class="e" aria-hidden="true">🏠</span><span data-i="tHome">Beranda</span></a>
+  <a href="#today" data-v="today"><span class="e" aria-hidden="true">✅</span><span data-i="tToday">Amalan</span></a>
+  <a href="#dzikir" data-v="dzikir"><span class="e" aria-hidden="true">📿</span><span data-i="tDz">Dzikir</span></a>
+  <a href="#jurnal" data-v="jurnal"><span class="e" aria-hidden="true">📝</span><span data-i="tJ">Jurnal</span></a>
+  <button id="moreBtn" aria-expanded="false" aria-controls="more"><span class="e" aria-hidden="true">☰</span><span data-i="tMore">Lainnya</span></button>
+</nav>
+<div class="more" id="more" hidden><div class="msheet" role="menu">
+  <a href="#fasting" data-v="fasting" role="menuitem"><span class="e" aria-hidden="true">🌙</span><span data-i="tFast">Puasa</span></a>
+  <a href="#sedekah" data-v="sedekah" role="menuitem"><span class="e" aria-hidden="true">💝</span><span data-i="tSed">Sedekah</span></a>
+  <a href="#quran" data-v="quran" role="menuitem"><span class="e" aria-hidden="true">📖</span><span data-i="tQ">Al-Qur'an</span></a>
+  <a href="#guide" data-v="guide" role="menuitem"><span class="e" aria-hidden="true">📚</span><span data-i="tG">Panduan</span></a>
+  <a href="#settings" data-v="settings" role="menuitem"><span class="e" aria-hidden="true">⚙️</span><span data-i="tS">Pengaturan</span></a>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <main class="wrap">
 
@@ -129,7 +161,36 @@ main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
 @media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
 .dnav{display:flex;gap:8px;align-items:center}
 .dnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
-.chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chk{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.grp{font-size:15px;font-weight:800;margin:18px 0 8px;color:var(--mute)}.grp:first-child{margin-top:0}
+.chk .em{font-size:22px;line-height:1.2}
+.chk .hint{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pbar{margin:0 0 18px}.pbar-t{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}.pbar-t span{font-weight:800;color:var(--acc)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.sec{font-size:18px;margin:22px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{display:flex;gap:12px;align-items:center;text-align:start;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);min-height:76px;font:inherit;cursor:pointer;transition:transform .1s}
+.tile:active{transform:scale(.98)}
+.tile .e{font-size:28px;flex:none;width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
+.tile b{display:block;font-size:15px;line-height:1.25}.tile small{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
+.tile.ok{background:var(--soft);border-color:transparent}.tile.ok small{color:var(--ok);font-weight:700}
+.pt h3,.prog h3{font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pt .cd{font-size:24px;font-weight:800;margin:10px 0 12px;color:var(--acc)}
+.ptg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.ptg div{background:var(--soft);border-radius:12px;padding:8px 2px}.ptg span{display:block;font-size:12px;color:var(--mute);font-weight:600}.ptg b{font-size:15px}
+.ptg .nx{background:var(--pri);color:var(--bg)}.ptg .nx span{color:inherit}
+@media(max-width:420px){.ptg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pt .loc{display:grid;gap:8px;margin-top:10px}.pt .link{border:0;background:none;color:var(--pri);font-weight:700;min-height:44px;padding:0 4px}
+.prog .row2{display:flex;gap:16px;align-items:center;margin-top:8px}
+.prog svg{width:96px;height:96px;flex:none}
+.streak{display:inline-block;margin-top:6px;font-weight:700;background:var(--soft);border-radius:20px;padding:4px 12px;font-size:14px}
+.inst{margin-top:12px}
+.dt .lbl{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.dt .nav{display:flex;gap:6px;align-items:center}.dt .nav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:18px}
+.dt .nav span{font-size:13px;font-weight:700;color:var(--mute);min-width:48px;text-align:center}
+.dt .back{border:0;background:none;color:var(--pri);font-weight:700;min-height:40px;padding:0}
 .chk label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer}
 .chk input{width:24px;height:24px;min-height:0;margin:2px 0 0;accent-color:var(--acc)}
 .chk b{font-weight:600}.chk label:has(input:checked){background:var(--soft);border-color:transparent}.chk label:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--acc)}
@@ -161,38 +222,49 @@ main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
 .twg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:10px}
 .twg i{height:34px;border-radius:7px;background:var(--soft);display:grid;place-items:center;font-size:12px;font-style:normal;font-weight:700;color:var(--mute)}
 .twg i.d{background:var(--pri);color:var(--bg)}.twg i.m{background:var(--acc);color:#fff}
-.jr{margin-top:18px}.jr h3{font-size:22px}
-.moods{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.moods button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.jr{margin-top:0}
+.jlab{display:block;font-weight:700;font-size:15px;margin:6px 0 8px}
+.jr textarea{width:100%;min-height:130px;resize:vertical;line-height:1.55}
+.jact{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.jact .jstat{flex:1;font-size:14px;color:var(--mute);min-width:120px}
+.jstat.dirty{color:var(--acc);font-weight:700}
+.jqrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.jqrow .jlab{flex:1 1 240px}
+.link{border:0;background:none;color:var(--pri);font-weight:700;min-height:44px;padding:0 4px;cursor:pointer}
+.head:has(.dnav){flex-wrap:nowrap;align-items:flex-start}.dnav{flex:none}
+.pt .cd small{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-top:2px}
+.iftar{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.iftar .ar{font-size:21px}
+.jold{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}.jold dt{color:var(--mute);font-weight:600}.jold dd{margin:0 0 8px;white-space:pre-wrap}
+.moods{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.moods button{min-height:64px;min-width:72px;padding:6px 10px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}.moods button .e{font-size:26px;line-height:1}
 .moods button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .jq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .jq label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .jq textarea{width:100%;min-height:96px;resize:vertical;line-height:1.5}
 </style>
-<section class="v on" id="v-today">
+<section class="v on" id="v-home">
+  <div class="fri" id="friday" hidden></div>
+  <div class="hgrid">
+    <div class="card pt" id="ptCard"></div>
+    <div class="card prog" id="progCard"></div>
+  </div>
+  <h3 class="sec" data-i="quickT">Aksi cepat</h3>
+  <div class="tiles" id="tiles"></div>
+  <div class="hgrid" style="margin-top:16px">
+    <div class="card dt" id="doaToday" tabindex="-1"></div>
+    <div><div class="tip" id="todayTip" style="margin-top:0"></div><div class="card inst" id="instCard" hidden></div></div>
+  </div>
+</section>
+
+<section class="v" id="v-today">
   <div class="head"><div><h2 id="todayTitle">Amalan hari ini</h2><p class="mute" id="todayDate"></p></div>
     <div class="dnav"><button id="dPrev" aria-label="Hari sebelumnya">‹</button><button id="dNext" aria-label="Hari berikutnya">›</button></div></div>
-  <div class="fri" id="friday" hidden></div>
+  <div class="pbar"><div class="pbar-t"><b id="pLbl">0 dari 0</b><span id="pPct">0%</span></div><div class="bar"><s id="pBar" style="width:0"></s></div></div>
   <div class="tgrid">
     <div>
-      <ul class="chk" id="chkList"></ul>
-      <button class="btn" id="custBtn" style="margin-top:10px" data-i="custBtn">Atur amalan</button>
+      <div id="chkList"></div>
+      <button class="btn" id="custBtn" style="margin-top:14px" data-i="custBtn">Atur amalan</button>
       <div class="card cust" id="cust" hidden></div>
     </div>
-    <div>
-      <div class="card"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/><text id="ringTxt" x="60" y="68" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">0%</text></svg>
-        <div><b id="ringLbl">0 dari 0</b><div class="mute" data-i="ringSub">Sedikit tapi rutin lebih dicintai Allah (HR. Bukhari 6464, Muslim 783).</div></div></div>
-        <div class="week" id="week"></div>
-      </div>
-      <div class="card tw" id="twCard" hidden></div>
-      <div class="card dt" id="doaToday"></div>
-      <div class="tip" id="todayTip"></div>
-    </div>
-  </div>
-  <div class="card jr" id="jr">
-    <div class="head" style="margin:0"><h3 id="jrT">Jurnal hari ini</h3><span class="src" id="jStat"></span></div>
-    <div class="moods" id="moods" role="group" aria-label="Mood"></div>
-    <div class="jq" id="jQ"></div>
+    <div><div class="card tw" id="twCard" hidden style="margin-top:0"></div></div>
   </div>
 </section>
 
@@ -204,7 +276,21 @@ main section.v{display:none;padding:26px 0 50px}main section.v.on{display:block}
 .jl dl{margin:0;display:grid;gap:6px}.jl dt{font-size:13px;color:var(--mute);font-weight:600}.jl dd{margin:0;white-space:pre-wrap}
 </style>
 <section class="v" id="v-jurnal">
-  <div class="head"><div><h2 data-i="jTab">Jurnal</h2><p class="mute" data-i="jSub">Semua catatan harianmu. Tulis setiap hari di tab Hari ini.</p></div>
+  <div class="card jr" id="jr">
+    <div class="head" style="margin:0 0 4px"><h2 id="jrT" style="font-size:24px">Jurnal hari ini</h2>
+      <div class="dnav"><button id="jPrev" aria-label="Hari sebelumnya">‹</button><button id="jNext" aria-label="Hari berikutnya">›</button></div></div>
+    <p class="mute" id="jDate" style="margin:0 0 14px"></p>
+    <div class="jlab" data-i="jMoodQ">Bagaimana perasaanmu?</div>
+    <div class="moods" id="moods" role="group" aria-label="Mood"></div>
+    <div class="jqrow"><label class="jlab" for="jText" id="jQ">Pertanyaan</label><button class="link" id="jNewQ" data-i="jNewQ">🔄 Pertanyaan lain</button></div>
+    <textarea id="jText" rows="5"></textarea>
+    <div class="jact">
+      <span class="jstat" id="jStat"></span>
+      <button class="btn a" id="jSave" data-i="jSave" style="min-height:48px;padding:0 22px">💾 Simpan</button>
+    </div>
+    <div id="jOld"></div>
+  </div>
+  <div class="head" style="margin-top:28px"><h3 data-i="jHist" style="font-size:20px">Riwayat jurnal</h3>
     <div class="row"><input id="jSearch" type="search" placeholder="Cari…" aria-label="Cari jurnal"><button class="btn" id="jCopy" data-i="jCopy">Salin semua</button></div></div>
   <p class="src" id="jCopyMsg"></p>
   <div class="jl" id="jList"></div>

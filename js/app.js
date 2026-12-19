@@ -93,11 +93,24 @@ const sunnahDay=x=>x&&x.hm!==9&&((x.d.getDay()===1||x.d.getDay()===4)||(x.hd>=13
 const promptsFor=k=>{const x=infoOf(k);let p=x&&x.hm===9?[...JP.ram]:[...JP.base];if(x&&x.hm===9&&x.hd>=20)p=p.concat(JP.last);return p.concat(JP.note)};
 
 /* ---------- view routing ---------- */
-const VIEWS=["today","jurnal","fasting","dzikir","sedekah","quran","guide","settings"];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"today";
+const VIEWS=["home","today","jurnal","fasting","dzikir","sedekah","quran","guide","settings"];
+let curView="";
+const moreEl=document.getElementById("more"),moreBtn=document.getElementById("moreBtn");
+function closeMore(){moreEl.hidden=true;moreBtn.setAttribute("aria-expanded","false")}
+moreBtn.onclick=()=>{const open=moreEl.hidden;moreEl.hidden=!open;moreBtn.setAttribute("aria-expanded",String(open));if(open)moreEl.querySelector("a").focus()};
+moreEl.addEventListener("click",e=>{if(e.target===moreEl)closeMore()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!moreEl.hidden){closeMore();moreBtn.focus()}});
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"home";
+  if(curView==="jurnal"&&v!=="jurnal")jAutoSave(true);
+  curView=v;
   for(const x of VIEWS)document.getElementById("v-"+x).classList.toggle("on",x===v);
-  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
-addEventListener("hashchange",()=>{route();scrollTo({top:document.querySelector(".tabs").offsetTop-60})});
+  document.getElementById("hero").hidden=v!=="home";
+  document.querySelectorAll(".tabs a,.bnav a,.msheet a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  moreBtn.classList.toggle("in",["fasting","sedekah","quran","guide","settings"].includes(v));
+  closeMore();if(v==="home")renderHome();if(v==="jurnal")renderJr();if(v==="dzikir")renderDz()}
+addEventListener("hashchange",()=>{route();scrollTo({top:0})});
+let toastT;
+function toast(m){const el=document.getElementById("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},3000)}
 
 /* ---------- hero ---------- */
 function phaseKey(){const h=hij(today());if(h.m>=7&&h.m<=10)return h.m;return"pre"}
@@ -131,71 +144,198 @@ function customFor(k){const x=infoOf(k),ram=!!(x&&x.hm===9),wd=fromKey(k).getDay
   return(S.custom||[]).filter(c=>(c.ph==="all"||(c.ph==="ram"&&ram)||(c.ph==="pre"&&!ram))&&(!c.wd||!c.wd.length||c.wd.includes(wd)))
     .map(c=>({id:c.id,t:{id:c.n,en:c.n},s:{id:c.note||"",en:c.note||""},cu:1}))}
 function itemsFor(k){const h=S.hide||{};return builtinsFor(k).filter(i=>!h[i.id]).concat(customFor(k))}
-function renderFri(){const k=viewKey,d=fromKey(k),el=document.getElementById("friday"),now=new Date();
-  const fri=d.getDay()===5,thuNight=k===keyOf(today())&&d.getDay()===4&&now.getHours()>=18;
+function renderFri(){const k=keyOf(today()),d=fromKey(k),el=document.getElementById("friday"),now=new Date();
+  const fri=d.getDay()===5,thuNight=d.getDay()===4&&now.getHours()>=18;
   if(!fri&&!thuNight){el.hidden=true;return}el.hidden=false;
   const fk=fri?k:keyOf(add(d,1)),done=!!(S.days[fk]&&S.days[fk].c.kahfi);
-  el.innerHTML=`<div><h3>${esc(fri?t("friT"):t("friT0"))}</h3><ul>${t("friL").map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div><button class="btn${done?" ok":""}" id="friBtn" data-k="${fk}">${esc(done?"✓ "+t("friDone"):t("friBtn"))}</button>`}
-document.getElementById("friday").addEventListener("click",e=>{const b=e.target.closest("#friBtn");if(!b)return;const r=dayRec(b.dataset.k);if(r.c.kahfi)delete r.c.kahfi;else r.c.kahfi=1;save();renderToday()});
-let doaShift=0;
-function renderDoa(){const k=viewKey,d=fromKey(k),x=infoOf(k);const base=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
-  let main=DUA[((base+doaShift)%DUA.length+DUA.length)%DUA.length],lbl=t("doaL"),extra="";
-  if(x&&x.hm===9&&x.hd>=20&&!doaShift){main=DOA[2];lbl=t("doaLQ")}
-  if(x&&x.hm===9)extra=`<p class="src" style="margin-top:10px"><b style="display:inline">${esc(t("doaIftar"))}:</b> <span class="ar" style="font-size:20px">${esc(DOA[1].ar)}</span><br>${esc(DOA[1].la)} (${esc(DOA[1].src)})</p>`;
-  if(d.getDay()===5)extra+=`<p class="src">${esc(t("doaFri"))}</p>`;
-  document.getElementById("doaToday").innerHTML=`<div class="lbl"><span>${esc(lbl)}</span><button id="doaNext">${esc(t("doaNext"))} ›</button></div><div class="ar">${esc(main.ar)}</div><div class="lat">${esc(main.la)}</div><p>${esc(L(main.tr))}</p><div class="src">${esc(main.src)}</div>${extra}`}
-document.getElementById("doaToday").addEventListener("click",e=>{if(e.target.closest("#doaNext")){doaShift++;renderDoa()}});
-/* journal */
+  el.innerHTML=`<div><h3>📗 ${esc(fri?t("friT"):t("friT0"))}</h3><ul>${t("friL").map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div><button class="btn${done?" ok":""}" id="friBtn" data-k="${fk}">${esc(done?"✓ "+t("friDone"):t("friBtn"))}</button>`}
+document.getElementById("friday").addEventListener("click",e=>{const b=e.target.closest("#friBtn");if(!b)return;const r=dayRec(b.dataset.k);if(r.c.kahfi)delete r.c.kahfi;else{r.c.kahfi=1;toast("📗 "+t("friDone"))}save();renderHome();renderToday()});
+
+/* ---------- du'a of the day: a bounded list with back and forth ---------- */
+const dayNum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+let doaIdx=null,doaCur=0,doaN=1,doaStart=0;
+function doaList(){const x=infoOf(keyOf(today()));const lq=!!(x&&x.hm===9&&x.hd>=20);return{lq,list:lq?[DOA[2],...DUA]:DUA}}
+function renderDoa(focusId){const td=today(),x=infoOf(keyOf(td)),{lq,list}=doaList();
+  doaN=list.length;doaStart=lq?0:((dayNum(td)%DUA.length)+DUA.length)%DUA.length;doaCur=doaIdx===null?doaStart:doaIdx;
+  const main=list[doaCur],isToday=doaCur===doaStart;
+  const lbl=isToday?(lq?t("doaLQ"):t("doaL")):(lq&&doaCur===0?t("doaLQ"):"Doa");
+  let extra="";
+  if(x&&x.hm===9)extra=`<div class="iftar"><b>🍽️ ${esc(t("doaIftar"))}</b><div class="ar">${esc(DOA[1].ar)}</div><div class="lat">${esc(DOA[1].la)}</div><p style="margin:4px 0">${esc(L(DOA[1].tr))}</p><div class="src">${esc(DOA[1].src)}</div></div>`;
+  if(td.getDay()===5)extra+=`<p class="src">${esc(t("doaFri"))}</p>`;
+  const el=document.getElementById("doaToday");
+  el.innerHTML=`<div class="lbl"><span>🤲 ${esc(lbl)}</span><div class="nav"><button id="doaPrev" aria-label="${esc(t("doaPrev"))}">‹</button><span aria-live="polite">${esc(fill(t("doaOf"),{i:doaCur+1,n:doaN}))}</span><button id="doaNx" aria-label="${esc(t("doaNextL"))}">›</button></div></div>
+  <div class="ar">${esc(main.ar)}</div><div class="lat">${esc(main.la)}</div><p>${esc(L(main.tr))}</p><div class="src">${esc(main.src)}</div>
+  ${isToday?"":`<button class="back" id="doaBack">${esc(t("doaBack"))}</button>`}${extra}`;
+  if(focusId){const f=document.getElementById(focusId);if(f)f.focus()}}
+function doaGo(step){doaIdx=((doaCur+step)%doaN+doaN)%doaN;renderDoa(step<0?"doaPrev":"doaNx")}
+{const el=document.getElementById("doaToday");let sx=null,sy=0;
+  el.addEventListener("click",e=>{if(e.target.closest("#doaPrev"))doaGo(-1);else if(e.target.closest("#doaNx"))doaGo(1);else if(e.target.closest("#doaBack")){doaIdx=null;renderDoa("doaToday")}});
+  el.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")doaGo(-1);if(e.key==="ArrowRight")doaGo(1)});
+  el.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  el.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)doaGo(dx<0?1:-1)})}
+
+/* ---------- journal: one question a day, mood, explicit save ---------- */
 const jEntry=k=>J[k]||{mood:"",a:{}};
-function renderJr(force){const k=viewKey,box=document.getElementById("jr");
-  if(!force&&box.contains(document.activeElement)&&box.dataset.k===k&&document.activeElement.tagName==="TEXTAREA")return;
-  box.dataset.k=k;const e=jEntry(k);
-  document.getElementById("jrT").textContent=k===keyOf(today())?t("jrT"):t("jrOther")+gfmt(fromKey(k),{day:"numeric",month:"long"});
-  document.getElementById("moods").innerHTML=MOODS.map(m=>`<button data-m="${m}" aria-pressed="${e.mood===m}">${esc(t("moods")[m])}</button>`).join("");
-  document.getElementById("jQ").innerHTML=promptsFor(k).map(p=>`<label><span>${esc(S.lang==="id"?p[1]:p[2])}</span><textarea data-q="${p[0]}">${esc(e.a[p[0]]||"")}</textarea></label>`).join("");
+let jKey=keyOf(today()),jDraft=null;
+function jPrompts(k){const x=infoOf(k);let p=x&&x.hm===9?JQ.ram:JQ.base;if(x&&x.hm===9&&x.hd>=20)p=JQ.last.concat(p);return p}
+function qLabel(id){const all=[...JQ.last,...JQ.ram,...JQ.base,...JP.base,...JP.ram,...JP.last,...JP.note];const p=all.find(x=>x[0]===id);return p?(S.lang==="id"?p[1]:p[2]):id}
+function jFresh(k){const e=jEntry(k),ps=jPrompts(k),a=Object.assign({},e.a);let q=e.q;
+  if(!q){const done=ps.find(p=>a[p[0]]);q=done?done[0]:ps[dayNum(fromKey(k))%ps.length][0]}
+  return{k,mood:e.mood||"",q,ans:a,dirty:false}}
+function renderJr(){const k=jKey;if(!jDraft||jDraft.k!==k)jDraft=jFresh(k);else if(!jDraft.dirty){const q=jDraft.q;jDraft=jFresh(k);jDraft.q=q}
+  const d=fromKey(k),h=hij(d),tx=document.getElementById("jText");
+  document.getElementById("jrT").textContent=k===keyOf(today())?t("jTitleToday"):t("jrOther")+gfmt(d,{day:"numeric",month:"long"});
+  document.getElementById("jDate").textContent=gfmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+h.d+" "+t("hm")[h.m-1]+" "+h.y+" H";
+  document.getElementById("jNext").disabled=k===keyOf(today());
+  document.getElementById("moods").innerHTML=MOODS.map(m=>`<button data-m="${m}" aria-pressed="${jDraft.mood===m}"><span class="e" aria-hidden="true">${MOOD_EMO[m]}</span>${esc(t("moods")[m])}</button>`).join("");
+  document.getElementById("jQ").textContent=qLabel(jDraft.q);
+  tx.placeholder=t("jPh");if(document.activeElement!==tx)tx.value=jDraft.ans[jDraft.q]||"";
+  const others=Object.entries(jDraft.ans).filter(([id,v])=>v&&id!==jDraft.q);
+  document.getElementById("jOld").innerHTML=others.length?`<dl class="jold"><dt style="margin-bottom:6px">${esc(t("jOld"))}</dt>${others.map(([id,v])=>`<dt>${esc(qLabel(id))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:"";
   jStatus()}
-function jStatus(){const e=J[viewKey];document.getElementById("jStat").textContent=e&&e.t?(MODE==="cloud"?(SYNC==="saving"?t("saving"):SYNC==="err"?t("saveErr"):t("saved")):t("savedDev"))+" · "+new Date(e.t).toLocaleTimeString(S.lang==="id"?"id-ID":"en-GB",{hour:"2-digit",minute:"2-digit"}):""}
+function jStatus(){const el=document.getElementById("jStat");if(!el)return;
+  if(jDraft&&jDraft.dirty){el.textContent="● "+t("jUnsaved");el.classList.add("dirty");return}
+  el.classList.remove("dirty");const e=J[jKey];
+  el.textContent=e&&e.t?"✓ "+(MODE==="cloud"?(SYNC==="saving"?t("saving"):SYNC==="err"?t("saveErr"):t("saved")):t("savedDev"))+" · "+new Date(e.t).toLocaleTimeString(S.lang==="id"?"id-ID":"en-GB",{hour:"2-digit",minute:"2-digit"}):""}
 function setJ(k,fn){const e=JSON.parse(JSON.stringify(jEntry(k)));fn(e);e.t=Date.now();e.k=k;J[k]=e;saveJ(k);jStatus();renderJList()}
-document.getElementById("moods").addEventListener("click",ev=>{const b=ev.target.closest("[data-m]");if(!b)return;const k=viewKey;setJ(k,e=>{e.mood=e.mood===b.dataset.m?"":b.dataset.m});renderJr(true)});
-document.getElementById("jQ").addEventListener("input",ev=>{const q=ev.target.dataset.q;if(!q)return;setJ(viewKey,e=>{e.a[q]=ev.target.value})});
+function jSaveNow(){if(!jDraft)return false;const d=jDraft;
+  setJ(d.k,e=>{e.mood=d.mood;e.q=d.q;e.a=Object.assign({},e.a,d.ans)});d.dirty=false;jStatus();return true}
+function jAutoSave(notify){if(jDraft&&jDraft.dirty){jSaveNow();if(notify)toast(t("jAuto"))}}
+document.getElementById("moods").addEventListener("click",ev=>{const b=ev.target.closest("[data-m]");if(!b)return;jDraft.mood=jDraft.mood===b.dataset.m?"":b.dataset.m;jDraft.dirty=true;renderJr();document.querySelector(`#moods [data-m="${b.dataset.m}"]`).focus()});
+document.getElementById("jText").addEventListener("input",ev=>{jDraft.ans[jDraft.q]=ev.target.value;jDraft.dirty=true;jStatus()});
+document.getElementById("jText").addEventListener("keydown",ev=>{if(ev.key==="Enter"&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();document.getElementById("jSave").click()}});
+document.getElementById("jSave").onclick=()=>{jSaveNow();toast(t("jSaved"));renderJr();renderTiles()};
+document.getElementById("jNewQ").onclick=()=>{const ps=jPrompts(jKey),i=ps.findIndex(p=>p[0]===jDraft.q);jDraft.q=ps[(i+1)%ps.length][0];renderJr();document.getElementById("jText").focus()};
+document.getElementById("jPrev").onclick=()=>{jAutoSave(true);jKey=keyOf(add(fromKey(jKey),-1));jDraft=null;renderJr()};
+document.getElementById("jNext").onclick=()=>{const n=add(fromKey(jKey),1);if(n<=today()){jAutoSave(true);jKey=keyOf(n);jDraft=null;renderJr()}};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")jAutoSave(false)});
 function renderJList(){const q=(document.getElementById("jSearch").value||"").toLowerCase();
   const ks=Object.keys(J).filter(k=>{const e=J[k];return e&&(e.mood||Object.values(e.a||{}).some(v=>v))}).sort().reverse();
-  const lab=id=>{const all=[...JP.base,...JP.ram,...JP.last,...JP.note];const p=all.find(x=>x[0]===id);return p?(S.lang==="id"?p[1]:p[2]):id};
   const items=ks.filter(k=>!q||JSON.stringify(J[k].a).toLowerCase().includes(q));
   document.getElementById("jList").innerHTML=items.length?items.map(k=>{const e=J[k],d=fromKey(k),h=hij(d);
-    return`<article class="card"><div class="top2"><b>${esc(gfmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))} · ${h.d} ${esc(t("hm")[h.m-1])}</b><span class="row">${e.mood?`<span class="mood">${esc(t("moods")[e.mood]||"")}</span>`:""}<button class="btn" data-open="${k}">${esc(t("jOpen"))}</button></span></div>
-    <dl>${Object.entries(e.a||{}).filter(([,v])=>v).map(([id,v])=>`<div><dt>${esc(lab(id))}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></article>`}).join(""):`<p class="mute">${esc(t("jEmpty"))}</p>`}
-document.getElementById("jList").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;viewKey=b.dataset.open;location.hash="today";renderToday();setTimeout(()=>document.getElementById("jr").scrollIntoView({block:"start"}),50)});
+    return`<article class="card"><div class="top2"><b>${e.mood?`<span aria-hidden="true">${MOOD_EMO[e.mood]||""}</span> `:""}${esc(gfmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))} · ${h.d} ${esc(t("hm")[h.m-1])}</b><span class="row">${e.mood?`<span class="mood">${esc(t("moods")[e.mood]||"")}</span>`:""}<button class="btn" data-open="${k}">${esc(t("jOpen"))}</button></span></div>
+    <dl>${Object.entries(e.a||{}).filter(([,v])=>v).map(([id,v])=>`<div><dt>${esc(qLabel(id))}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></article>`}).join(""):`<p class="mute">${esc(t("jEmpty"))}</p>`}
+document.getElementById("jList").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;jAutoSave(true);jKey=b.dataset.open;jDraft=null;renderJr();document.getElementById("jr").scrollIntoView({block:"start"});document.getElementById("jText").focus({preventScroll:true})});
 document.getElementById("jSearch").addEventListener("input",renderJList);
-document.getElementById("jCopy").onclick=async()=>{const all=[...JP.base,...JP.ram,...JP.last,...JP.note];
-  const txt=Object.keys(J).sort().map(k=>{const e=J[k];const body=Object.entries(e.a||{}).filter(([,v])=>v).map(([id,v])=>{const p=all.find(x=>x[0]===id);return"- "+(p?(S.lang==="id"?p[1]:p[2]):id)+": "+v}).join("\n");return body||e.mood?gfmt(fromKey(k),{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(e.mood?" ("+t("moods")[e.mood]+")":"")+"\n"+body:""}).filter(Boolean).join("\n\n");
+document.getElementById("jCopy").onclick=async()=>{
+  const txt=Object.keys(J).sort().map(k=>{const e=J[k];const body=Object.entries(e.a||{}).filter(([,v])=>v).map(([id,v])=>"- "+qLabel(id)+": "+v).join("\n");return body||e.mood?gfmt(fromKey(k),{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(e.mood?" ("+(MOOD_EMO[e.mood]||"")+" "+t("moods")[e.mood]+")":"")+"\n"+body:""}).filter(Boolean).join("\n\n");
   const m=document.getElementById("jCopyMsg");try{await navigator.clipboard.writeText(txt);m.textContent=t("copied")}catch(e){m.textContent=t("copyFail")}};
+
+/* ---------- deeds checklist, grouped by time of day ---------- */
 function pctFor(k){const r=S.days[k];if(!r)return 0;const it=itemsFor(k);return it.length?it.filter(i=>r.c[i.id]).length/it.length:0}
 function qNeed(){const end=S.q.by==="sya"?(RSTART?add(RSTART,-1):REND):REND;if(!end)return{need:0};
   const read=Object.values(S.q.log).reduce((a,b)=>a+(+b||0),0),goal=S.q.t*604,left=Math.max(0,goal-read),dl=Math.max(1,diff(today(),end)+1);
   const readToday=+S.q.log[keyOf(today())]||0;return{read,left,dl,need:Math.ceil((left+readToday)/dl),goal}}
+function hintFor(i,k,x,d,qn){let s=L(i.s);if(i.id==="tarawih")s=fill(t("twNight"),{n:twNight(k)})+s;if(i.id==="quran")s=(S.lang==="id"?"Target: ":"Goal: ")+qn.need+(S.lang==="id"?" halaman hari ini.":" pages today.");
+  if(i.id==="fast"&&x&&sunnahDay(x)){const w=[];if([1,4].includes(d.getDay()))w.push(t("mk"));if(x.hd>=13&&x.hd<=15)w.push(t("bidh"));s=w.join(", ")+". "+s}return s}
 function renderToday(){const k=viewKey,d=fromKey(k),r=dayRec(k),x=infoOf(k),h=hij(d);
   document.getElementById("todayTitle").textContent=k===keyOf(today())?t("todayTitle"):gfmt(d,{weekday:"long",day:"numeric",month:"long"});
   document.getElementById("todayDate").textContent=gfmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+h.d+" "+t("hm")[h.m-1]+" "+h.y+" H";
   document.getElementById("dNext").disabled=k===keyOf(today());
-  const qn=qNeed();
-  document.getElementById("chkList").innerHTML=itemsFor(k).map(i=>{let s=L(i.s);if(i.id==="tarawih")s=fill(t("twNight"),{n:twNight(k)})+s;if(i.id==="quran")s=(S.lang==="id"?"Target: ":"Goal: ")+qn.need+(S.lang==="id"?" halaman hari ini.":" pages today.");
-    if(i.id==="fast"&&x&&sunnahDay(x)){const w=[];if([1,4].includes(d.getDay()))w.push(t("mk"));if(x.hd>=13&&x.hd<=15)w.push(t("bidh"));s=w.join(", ")+". "+s}
-    return`<li><label><input type="checkbox" data-c="${i.id}" ${r.c[i.id]?"checked":""}><span><b>${esc(L(i.t))}</b><br><span class="src">${esc(s)}</span></span></label></li>`}).join("");
-  const it=itemsFor(k),done=it.filter(i=>r.c[i.id]).length,p=it.length?Math.round(done/it.length*100):0;
-  document.getElementById("ringArc").setAttribute("stroke-dasharray",p+" 100");document.getElementById("ringTxt").textContent=p+"%";
-  document.getElementById("ringLbl").textContent=done+" "+t("of")+" "+it.length;
-  const tp=pctFor(keyOf(today()));document.getElementById("cdPct").textContent=Math.round(tp*100)+"%";
-  const wk=[];for(let i=6;i>=0;i--){const dd=add(today(),-i),kk=keyOf(dd);wk.push(`<div><i title="${Math.round(pctFor(kk)*100)}%"><s style="height:${Math.round(pctFor(kk)*100)}%"></s></i>${esc(t("mon")[(dd.getDay()+6)%7])}</div>`)}
-  document.getElementById("week").innerHTML=wk.join("");
-  const ph=x&&x.hm===9&&x.hd>=21?"last":phaseKey();document.getElementById("todayTip").textContent=t("tips")[ph]||t("tips").pre;
-  renderFri();renderDoa();renderJr();renderTw();if(!document.getElementById("cust").hidden)renderCust()}
-document.getElementById("chkList").addEventListener("change",e=>{const id=e.target.dataset.c;if(!id)return;const r=dayRec(viewKey);if(e.target.checked)r.c[id]=1;else delete r.c[id];
+  const qn=qNeed(),it=itemsFor(k),grp={pagi:[],day:[],malam:[]};
+  for(const i of it)grp[ITEM_GRP[i.id]||"day"].push(i);
+  document.getElementById("chkList").innerHTML=[["pagi","gPagi"],["day","gDay"],["malam","gMalam"]].filter(([g])=>grp[g].length).map(([g,l])=>`<div class="grp">${esc(t(l))}</div><ul class="chk">${grp[g].map(i=>{const s=hintFor(i,k,x,d,qn);
+    return`<li><label><input type="checkbox" data-c="${i.id}" ${r.c[i.id]?"checked":""}><span style="display:flex;gap:10px;align-items:flex-start"><span class="em" aria-hidden="true">${ITEM_EMO[i.id]||(i.cu?"📌":"•")}</span><span><b>${esc(L(i.t))}</b>${s?`<span class="hint">${esc(s)}</span>`:""}</span></span></label></li>`}).join("")}</ul>`).join("");
+  const done=it.filter(i=>r.c[i.id]).length,p=it.length?Math.round(done/it.length*100):0;
+  document.getElementById("pLbl").textContent=done+" "+t("of")+" "+it.length;document.getElementById("pPct").textContent=p+"%";document.getElementById("pBar").style.width=p+"%";
+  renderTw();if(!document.getElementById("cust").hidden)renderCust()}
+document.getElementById("chkList").addEventListener("change",e=>{const id=e.target.dataset.c;if(!id)return;const before=pctFor(viewKey),r=dayRec(viewKey);if(e.target.checked)r.c[id]=1;else delete r.c[id];
   if(id==="fast"||id==="rfast"){const x=infoOf(viewKey);if(x){if(e.target.checked)S.fast[viewKey]=2;else if(S.fast[viewKey]===2)delete S.fast[viewKey];}}
-  save();renderToday();renderFast()});
+  save();renderToday();renderFast();renderHome();if(pctFor(viewKey)===1&&before<1)toast(t("allDone"));const f=document.querySelector(`#chkList [data-c="${id}"]`);if(f)f.focus()});
 document.getElementById("dPrev").onclick=()=>{viewKey=keyOf(add(fromKey(viewKey),-1));renderToday()};
 document.getElementById("dNext").onclick=()=>{const n=add(fromKey(viewKey),1);if(n<=today()){viewKey=keyOf(n);renderToday()}};
 
+/* ---------- prayer times (PrayTimes method, Kemenag parameters) ---------- */
+const D2R=Math.PI/180,sn=x=>Math.sin(x*D2R),cs=x=>Math.cos(x*D2R),tn=x=>Math.tan(x*D2R);
+const asn=x=>Math.asin(x)/D2R,acs=x=>Math.acos(x)/D2R,atn2=(y,x)=>Math.atan2(y,x)/D2R,acot=x=>Math.atan(1/x)/D2R;
+const fixA=a=>a-360*Math.floor(a/360),fixH=a=>a-24*Math.floor(a/24);
+function jul(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(jd){const D=jd-2451545,g=fixA(357.529+0.98560028*D),q=fixA(280.459+0.98564736*D),Lm=fixA(q+1.915*sn(g)+0.02*sn(2*g)),e=23.439-0.00000036*D;
+  return{dec:asn(sn(e)*sn(Lm)),eqt:q/15-fixH(atn2(cs(e)*sn(Lm),cs(Lm))/15)}}
+function prayTimes(y,m,d,lat,lng,tz){const jd=jul(y,m,d)-lng/(15*24);
+  const mid=x=>fixH(12-sunPos(jd+x).eqt);
+  const ang=(a,x,ccw)=>{const dec=sunPos(jd+x).dec,v=(-sn(a)-sn(dec)*sn(lat))/(cs(dec)*cs(lat)),T=acs(Math.max(-1,Math.min(1,v)))/15;return mid(x)+(ccw?-T:T)};
+  const asr=x=>{const dec=sunPos(jd+x).dec;return ang(-acot(1+tn(Math.abs(lat-dec))),x)};
+  let T={fajr:5,sunrise:6,dhuhr:12,asr:13,sunset:18,isha:18};
+  for(let i=0;i<2;i++){const p=k=>T[k]/24;T={fajr:ang(20,p("fajr"),1),sunrise:ang(0.833,p("sunrise"),1),dhuhr:mid(p("dhuhr")),asr:asr(p("asr")),sunset:ang(0.833,p("sunset")),isha:ang(18,p("isha"))}}
+  const a=h=>h+tz-lng/15,ih=2/60;
+  const o={fajr:a(T.fajr)+ih,sunrise:a(T.sunrise)-ih,dhuhr:a(T.dhuhr)+ih,asr:a(T.asr)+ih,maghrib:a(T.sunset)+ih,isha:a(T.isha)+ih};o.imsak=o.fajr-10/60;return o}
+const PORDER=["imsak","fajr","sunrise","dhuhr","asr","maghrib","isha"];
+const hhmm=h=>{const m=Math.round(h*60),x=((m%1440)+1440)%1440;return pad(Math.floor(x/60))+"."+pad(x%60)};
+const durTxt=hrs=>{const m=Math.max(1,Math.round(hrs*60));return m>=60?fill(t("hm2"),{h:Math.floor(m/60),m:m%60}):fill(t("mOnly"),{m})};
+let ptEdit=false;
+function locNow(tz){const n=new Date(Date.now()+tz*3600e3);return{y:n.getUTCFullYear(),m:n.getUTCMonth()+1,d:n.getUTCDate(),h:n.getUTCHours()+n.getUTCMinutes()/60+n.getUTCSeconds()/3600}}
+function renderPt(){const el=document.getElementById("ptCard"),lc=S.loc;
+  if(!lc||ptEdit){const sel=lc&&lc.n!=="@geo"?lc.n:"";
+    el.innerHTML=`<h3>🕌 ${esc(t("ptT"))}</h3><p class="mute" style="margin:6px 0 0">${esc(t("ptPick"))}</p><div class="loc"><label class="jlab" for="ptSel" style="margin:0">${esc(t("ptCity"))}</label>
+    <select id="ptSel"><option value="">—</option>${CITIES.map((c,i)=>`<option value="${i}" ${sel===c[0]?"selected":""}>${esc(c[0])}</option>`).join("")}</select>
+    <div class="row"><button class="btn" id="ptGeo">${esc(t("ptGeo"))}</button>${lc?`<button class="btn" id="ptCancel">${esc(t("ptCancel"))}</button>`:""}</div><p class="src" id="ptMsg" style="margin:0"></p></div>`;return}
+  const now=locNow(lc.tz),P=prayTimes(now.y,now.m,now.d,lc.lat,lc.lng,lc.tz);
+  const tmr=new Date(Date.UTC(now.y,now.m-1,now.d+1)),P2=prayTimes(tmr.getUTCFullYear(),tmr.getUTCMonth()+1,tmr.getUTCDate(),lc.lat,lc.lng,lc.tz);
+  let nx=PORDER.find(p=>P[p]>now.h),nxT=nx?P[nx]:P2.imsak+24;if(!nx)nx="imsak";
+  const k=keyOf(today()),x=infoOf(k),xt=infoOf(keyOf(add(today(),1)));
+  const fasting=(x&&x.hm===9)||S.fast[k]===1||S.fast[k]===2,fastTmr=(xt&&xt.hm===9)||S.fast[keyOf(add(today(),1))]===1;
+  let cd;
+  if(fasting&&now.h>=P.imsak&&now.h<P.maghrib)cd=[fill(t("ptIftar"),{d:durTxt(P.maghrib-now.h)}),t("pn").maghrib+" "+hhmm(P.maghrib)];
+  else if(fastTmr&&now.h>=P.isha)cd=[fill(t("ptImsak"),{d:durTxt(P2.imsak+24-now.h)}),"Imsak "+hhmm(P2.imsak)];
+  else if(fasting&&now.h<P.imsak)cd=[fill(t("ptImsak"),{d:durTxt(P.imsak-now.h)}),"Imsak "+hhmm(P.imsak)];
+  else cd=["⏰ "+fill(t("ptIn"),{p:t("pn")[nx],d:durTxt(nxT-now.h)}),t("pn")[nx]+" "+hhmm(nxT)];
+  const name=lc.n==="@geo"?t("ptHere"):lc.n;
+  el.innerHTML=`<h3><span>🕌 ${esc(t("ptT"))} · ${esc(name)}</span><button class="link" id="ptEdit">${esc(t("ptChange"))}</button></h3>
+  <div class="cd">${esc(cd[0])}<small>${esc(cd[1])}</small></div>
+  <div class="ptg">${PORDER.map(p=>`<div class="${p===nx?"nx":""}"><span>${esc(t("pn")[p])}</span><b>${hhmm(P[p])}</b></div>`).join("")}</div>
+  <p class="src" style="margin:10px 0 0">${esc(t("ptNote"))}</p>`}
+document.getElementById("ptCard").addEventListener("click",e=>{
+  if(e.target.closest("#ptEdit")){ptEdit=true;renderPt();const s=document.getElementById("ptSel");if(s)s.focus()}
+  if(e.target.closest("#ptCancel")){ptEdit=false;renderPt()}
+  if(e.target.closest("#ptGeo")){const msg=document.getElementById("ptMsg");
+    if(!navigator.geolocation){msg.textContent=t("ptGeoErr");return}
+    navigator.geolocation.getCurrentPosition(pos=>{S.loc={n:"@geo",lat:Math.round(pos.coords.latitude*100)/100,lng:Math.round(pos.coords.longitude*100)/100,tz:-new Date().getTimezoneOffset()/60};ptEdit=false;save();renderPt();renderDzMode()},
+      ()=>{const m=document.getElementById("ptMsg");if(m)m.textContent=t("ptGeoErr")},{timeout:10000,maximumAge:3600e3})}});
+document.getElementById("ptCard").addEventListener("change",e=>{if(e.target.id!=="ptSel"||e.target.value==="")return;const c=CITIES[+e.target.value];S.loc={n:c[0],lat:c[1],lng:c[2],tz:c[3]};ptEdit=false;save();renderPt();renderDzMode()});
+setInterval(()=>{if(curView==="home"&&document.visibilityState==="visible")renderPt()},30000);
+/* morning dhikr until 'Asr when prayer times are known, else until 15.00 */
+function dzAuto(){if(S.loc){const n=locNow(S.loc.tz),P=prayTimes(n.y,n.m,n.d,S.loc.lat,S.loc.lng,S.loc.tz);return n.h>=P.fajr-1&&n.h<P.asr?"p":"s"}return new Date().getHours()<15?"p":"s"}
+function renderDzMode(){}
+
+/* ---------- home ---------- */
+function streakDays(){let n=0,d=today();if(!(pctFor(keyOf(d))>0))d=add(d,-1);for(let i=0;i<400&&pctFor(keyOf(d))>0;i++){n++;d=add(d,-1)}return n}
+function renderProg(){const k=keyOf(today()),r=S.days[k]||{c:{}},it=itemsFor(k),done=it.filter(i=>r.c[i.id]).length,p=it.length?Math.round(done/it.length*100):0,st=streakDays();
+  document.getElementById("cdPct").textContent=p+"%";
+  const wk=[];for(let i=6;i>=0;i--){const dd=add(today(),-i),v=Math.round(pctFor(keyOf(dd))*100);wk.push(`<div><i title="${v}%"><s style="height:${v}%"></s></i>${esc(t("mon")[(dd.getDay()+6)%7])}</div>`)}
+  document.getElementById("progCard").innerHTML=`<h3><span>📊 ${esc(t("progT"))}</span><a class="link" href="#today" style="text-decoration:none;display:flex;align-items:center">${esc(t("goList"))} ›</a></h3>
+  <div class="row2"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--soft)" stroke-width="14"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">${p}%</text></svg>
+  <div><b>${done} ${esc(t("of"))} ${it.length}</b><div class="mute" style="font-size:14px">${esc(t("ringSub"))}</div><span class="streak">${esc(st?fill(t("streak"),{n:st}):t("streak0"))}</span></div></div>
+  <div class="week">${wk.join("")}</div>`}
+function renderTiles(){const k=keyOf(today()),r=S.days[k]||{c:{},dz:{}},x=infoOf(k),tl=[];
+  const m=dzAuto(),dzi=DZ.filter(d=>d.m==="b"||d.m===m),dzd=dzi.filter(d=>((r.dz||{})[m+d.id]||0)>=d.n).length;
+  tl.push({e:m==="p"?"🌅":"🌇",t:t(m==="p"?"tDzP":"tDzS"),s:fill(t("tDone"),{a:dzd,b:dzi.length}),href:"#dzikir",dzm:m,ok:dzd===dzi.length});
+  const sd=S.sed.filter(e=>e.k===k).reduce((a,e)=>a+e.a,0);
+  tl.push(sd?{e:"💝",t:t("tSedT"),s:fill(t("tSedDone"),{x:money(sd)}),href:"#sedekah",ok:1}:{e:"💝",t:t("tSedT"),s:fill(t("tSedTap"),{x:money(S.defAmt)}),act:"sed"});
+  const qn=qNeed(),rd=+S.q.log[k]||0;tl.push({e:"📖",t:t("tQT"),s:fill(t("tQs"),{a:rd,b:qn.need||0}),href:"#quran",ok:qn.need>0&&rd>=qn.need});
+  let fs,fok=0;if(x&&x.hm===9){fs=fill(t("tFastR"),{n:x.hd});fok=!!r.c.rfast}else if(S.fast[k]||sunnahDay(x)){fs=t("tFastS");fok=S.fast[k]===2}
+  else{const nx=DAYS.find(z=>z.d>today()&&z.hm!==9&&(S.fast[z.k]===1||sunnahDay(z)));fs=nx?fill(t("tFastN"),{d:gfmt(nx.d,{weekday:"long",day:"numeric",month:"short"})}):t("tFastNone")}
+  tl.push({e:"🌙",t:t("tFastT"),s:fs,href:"#fasting",ok:fok});
+  const je=J[k];const jw=je&&(je.mood||Object.values(je.a||{}).some(v=>v));
+  tl.push({e:jw&&je.mood?MOOD_EMO[je.mood]:"📝",t:t("tJT"),s:jw?t("tJdone"):t("tJs"),href:"#jurnal",ok:jw});
+  const tw=twNight(k);
+  if(tw){const e=(S.tw||{})[tw];tl.push({e:"🌃",t:t("tTwT"),s:e&&e.r?e.r+" "+t("rak")+" ✓":fill(t("tTwS"),{n:tw}),href:"#today",ok:e&&e.r})}
+  else if(fromKey(k).getDay()===5)tl.push({e:"📗",t:t("tKahfiT"),s:r.c.kahfi?t("tKahfiOk"):t("tKahfiS"),act:"kahfi",ok:r.c.kahfi});
+  else tl.push({e:"📚",t:t("tGuideT"),s:t("tGuideS"),href:"#guide"});
+  document.getElementById("tiles").innerHTML=tl.map(o=>{const inner=`<span class="e" aria-hidden="true">${o.e}</span><span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span>`;
+    return o.act?`<button class="tile${o.ok?" ok":""}" data-act="${o.act}">${inner}</button>`:`<a class="tile${o.ok?" ok":""}" href="${o.href}"${o.dzm?` data-dzm="${o.dzm}"`:""}>${inner}</a>`}).join("")}
+document.getElementById("tiles").addEventListener("click",e=>{const a=e.target.closest("[data-dzm]");if(a)mode=a.dataset.dzm;
+  const b=e.target.closest("[data-act]");if(!b)return;const k=keyOf(today());
+  if(b.dataset.act==="sed"){addSed(k,S.defAmt,"");toast(fill(t("sedToast"),{x:money(S.defAmt)}))}
+  if(b.dataset.act==="kahfi"){const r=dayRec(k);if(r.c.kahfi)delete r.c.kahfi;else{r.c.kahfi=1;toast("📗 "+t("friDone"))}save();renderHome();renderToday()}});
+let deferredPrompt=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;renderInst()});
+function renderInst(){const el=document.getElementById("instCard"),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(sa||(!deferredPrompt&&!ios)){el.hidden=true;return}el.hidden=false;
+  el.innerHTML=`<b>${esc(t("instT"))}</b><p class="mute" style="margin:4px 0 10px;font-size:14px">${esc(t("instS"))}</p>${deferredPrompt?`<button class="btn p" id="instBtn">${esc(t("instBtn"))}</button>`:`<p class="src" style="margin:0">${esc(t("instIos"))}</p>`}`}
+document.getElementById("instCard").addEventListener("click",async e=>{if(!e.target.closest("#instBtn")||!deferredPrompt)return;deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(_){}deferredPrompt=null;renderInst()});
+function renderHome(){renderFri();renderPt();renderProg();renderTiles();renderDoa();renderInst();
+  const x=infoOf(keyOf(today())),ph=x&&x.hm===9&&x.hd>=21?"last":phaseKey();document.getElementById("todayTip").textContent="💡 "+(t("tips")[ph]||t("tips").pre)}
 
 /* ---------- tarawih ---------- */
 function renderTw(){const k=viewKey,n=twNight(k),el=document.getElementById("twCard");if(!n){el.hidden=true;return}el.hidden=false;
@@ -288,7 +428,7 @@ document.getElementById("qAdd").onclick=()=>{S.qd.paid=Math.min(S.qd.owe,S.qd.pa
 document.getElementById("qMin").onclick=()=>{S.qd.paid=Math.max(0,S.qd.paid-1);save();renderFast()};
 
 /* ---------- dzikir ---------- */
-let mode=new Date().getHours()<14?"p":"s";
+let mode=dzAuto();
 const dzItems=()=>DZ.filter(d=>d.m==="b"||d.m===mode);
 const pick=(v)=>typeof v==="object"?v[mode]:v;
 function renderDz(){const r=dayRec(keyOf(today()));document.getElementById("mP").setAttribute("aria-pressed",mode==="p");document.getElementById("mS").setAttribute("aria-pressed",mode==="s");
@@ -414,7 +554,7 @@ function applyLang(){document.documentElement.lang=S.lang;document.querySelector
   document.getElementById("lid").setAttribute("aria-pressed",S.lang==="id");document.getElementById("len").setAttribute("aria-pressed",S.lang==="en");document.title=t("brand")}
 document.getElementById("lid").onclick=()=>{S.lang="id";save();renderAll()};document.getElementById("len").onclick=()=>{S.lang="en";save();renderAll()};
 
-function renderAll(){applyLang();renderAcct();renderHero();renderToday();renderJList();renderFast();renderDz();renderSed();renderQ();renderGuide();renderSet()}
+function renderAll(){applyLang();renderAcct();renderHero();renderToday();renderHome();renderJr();renderJList();renderFast();renderDz();renderSed();renderQ();renderGuide();renderSet()}
 {const gl=document.getElementById("ghLink");if(CFG.repoUrl&&/^https:\/\//.test(CFG.repoUrl))gl.href=CFG.repoUrl;else gl.hidden=true}
 if(!HF){document.getElementById("phaseSub").textContent="Browser ini tidak mendukung kalender Hijriah. / This browser lacks Hijri calendar support."}
 else{build();renderAll();route();if(!lsGet(SEEN))openWel();connect();if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}

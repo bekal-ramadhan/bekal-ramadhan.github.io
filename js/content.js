@@ -182,3 +182,55 @@ Object.assign(I.en,{twT:"Taraweeh, night {n}",twR:"Rak'ahs (including witr)",r11
  custName:"Deed",custNamePh:"e.g. Memorize 1 verse, Read 10 pages of a book",custNote:"Note (optional)",custWhen:"When",whenAll:"Every day",whenPre:"Before Ramadan",whenRam:"During Ramadan",
  custDays:"Specific days (leave empty for every day)",custAdd:"Add deed",custNone:"No custom deeds yet.",custDel:"Delete",
  wFast:"sunnah fasting days",wQadha:"when fasts are owed",wRam:"Ramadan",wTw:"Ramadan nights",wLast:"last 10 nights",wFri:"Fridays"});
+
+/* ---------- v2: home, prayer times, journal, navigation ---------- */
+Object.assign(I.id,{tHome:"Beranda",tToday:"Amalan",tMore:"Lainnya",
+ ptT:"Jadwal sholat",ptPick:"Pilih kotamu untuk melihat jadwal sholat, imsak, dan waktu berbuka.",ptCity:"Kota",ptGeo:"📍 Pakai lokasiku",ptHere:"Lokasiku",ptChange:"Ubah",ptCancel:"Batal",
+ ptNote:"Perkiraan dengan metode Kemenag (Subuh 20°, Isya 18°, ihtiyath 2 menit). Cocokkan dengan jadwal masjid setempat.",ptGeoErr:"Lokasi tidak bisa diambil. Silakan pilih kota dari daftar.",
+ pn:{imsak:"Imsak",fajr:"Subuh",sunrise:"Terbit",dhuhr:"Dzuhur",asr:"Ashar",maghrib:"Maghrib",isha:"Isya"},ptIn:"{p} dalam {d}",ptIftar:"🍽️ Berbuka dalam {d}",ptImsak:"⏳ Imsak dalam {d}",hm2:"{h} j {m} m",mOnly:"{m} menit",
+ progT:"Progres hari ini",streak:"🔥 {n} hari beruntun",streak0:"✨ Mulai rangkaianmu hari ini",goList:"Buka checklist",quickT:"Aksi cepat",
+ tDzP:"Dzikir pagi",tDzS:"Dzikir petang",tDone:"{a} dari {b} selesai",tSedT:"Sedekah subuh",tSedDone:"Sudah · {x}",tSedTap:"Ketuk untuk catat {x}",tQT:"Tilawah",tQs:"{a} dari {b} halaman",
+ tFastR:"Puasa hari ke-{n}",tFastS:"Hari ini hari puasa sunnah",tFastN:"Berikutnya: {d}",tFastNone:"Atur jadwal puasa",tFastT:"Puasa",tJT:"Jurnal",tJs:"Bagaimana harimu?",tJdone:"Sudah menulis hari ini",
+ tTwT:"Tarawih",tTwS:"Malam ke-{n} · catat",tKahfiT:"Al-Kahfi",tKahfiS:"Sudah dibaca?",tKahfiOk:"Sudah dibaca ✓",tGuideT:"Panduan",tGuideS:"Amalan bulan ini",
+ sedToast:"💝 Sedekah {x} tercatat. Semoga berkah!",allDone:"🎉 MasyaAllah, semua amalan hari ini tuntas!",jSaved:"✅ Jurnal tersimpan",jAuto:"Draf jurnal disimpan otomatis",jUnsaved:"Belum disimpan",jSave:"💾 Simpan",jNewQ:"🔄 Pertanyaan lain",
+ jMoodQ:"Bagaimana perasaanmu?",jPh:"Tulis di sini…",jOld:"Catatan lain hari ini",jHist:"Riwayat jurnal",jTitleToday:"Jurnal hari ini",
+ gPagi:"🌅 Subuh & pagi",gDay:"☀️ Sepanjang hari",gMalam:"🌙 Sore & malam",
+ doaOf:"{i} / {n}",doaBack:"↺ Doa hari ini",doaPrev:"Doa sebelumnya",doaNextL:"Doa berikutnya",
+ instT:"📲 Pasang di HP",instS:"Buka lebih cepat seperti aplikasi dan tetap jalan saat offline.",instBtn:"Pasang",instIos:"Di iPhone: ketuk tombol Bagikan, lalu pilih \"Tambahkan ke Layar Utama\".",
+ openDz:"Buka dzikir",todayChk:"Checklist amalan"});
+Object.assign(I.en,{tHome:"Home",tToday:"Deeds",tMore:"More",
+ ptT:"Prayer times",ptPick:"Choose your city to see prayer, imsak and iftar times.",ptCity:"City",ptGeo:"📍 Use my location",ptHere:"My location",ptChange:"Change",ptCancel:"Cancel",
+ ptNote:"Estimate using the Kemenag method (Fajr 20°, Isha 18°, 2-minute precaution). Check your local mosque's timetable.",ptGeoErr:"Couldn't get your location. Please pick a city from the list.",
+ pn:{imsak:"Imsak",fajr:"Fajr",sunrise:"Sunrise",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha"},ptIn:"{p} in {d}",ptIftar:"🍽️ Iftar in {d}",ptImsak:"⏳ Imsak in {d}",hm2:"{h} h {m} m",mOnly:"{m} min",
+ progT:"Today's progress",streak:"🔥 {n}-day streak",streak0:"✨ Start your streak today",goList:"Open checklist",quickT:"Quick actions",
+ tDzP:"Morning dhikr",tDzS:"Evening dhikr",tDone:"{a} of {b} done",tSedT:"Morning charity",tSedDone:"Done · {x}",tSedTap:"Tap to log {x}",tQT:"Qur'an",tQs:"{a} of {b} pages",
+ tFastR:"Fasting day {n}",tFastS:"Today is a sunnah fasting day",tFastN:"Next: {d}",tFastNone:"Plan your fasts",tFastT:"Fasting",tJT:"Journal",tJs:"How was your day?",tJdone:"Written today",
+ tTwT:"Taraweeh",tTwS:"Night {n} · log it",tKahfiT:"Al-Kahf",tKahfiS:"Read it yet?",tKahfiOk:"Read ✓",tGuideT:"Guide",tGuideS:"This month's deeds",
+ sedToast:"💝 Charity of {x} logged. May it be blessed!",allDone:"🎉 MashaAllah, all of today's deeds are done!",jSaved:"✅ Journal saved",jAuto:"Journal draft saved automatically",jUnsaved:"Not saved yet",jSave:"💾 Save",jNewQ:"🔄 Another question",
+ jMoodQ:"How do you feel?",jPh:"Write here…",jOld:"Other notes from this day",jHist:"Journal history",jTitleToday:"Today's journal",
+ gPagi:"🌅 Fajr & morning",gDay:"☀️ All day",gMalam:"🌙 Evening & night",
+ doaOf:"{i} / {n}",doaBack:"↺ Today's du'a",doaPrev:"Previous du'a",doaNextL:"Next du'a",
+ instT:"📲 Install on your phone",instS:"Open it faster like an app, and it works offline.",instBtn:"Install",instIos:"On iPhone: tap Share, then \"Add to Home Screen\".",
+ openDz:"Open dhikr",todayChk:"Deeds checklist"});
+I.id.moods={syukur:"Bersyukur",tenang:"Tenang",semangat:"Semangat",biasa:"Biasa",lelah:"Lelah",berat:"Berat"};
+I.en.moods={syukur:"Grateful",tenang:"Calm",semangat:"Motivated",biasa:"Okay",lelah:"Tired",berat:"Heavy"};
+const MOOD_EMO={syukur:"🤲",tenang:"😌",semangat:"💪",biasa:"😐",lelah:"😴",berat:"😔"};
+/* one reflective question a day; ids stay stable because saved answers are keyed by them */
+const JQ={base:[["syukur","Apa satu nikmat yang paling kamu syukuri hari ini?","What blessing are you most grateful for today?"],
+  ["baik","Amal baik apa yang berhasil kamu lakukan hari ini?","What good deed did you manage today?"],
+  ["perbaiki","Apa yang ingin kamu perbaiki besok?","What do you want to do better tomorrow?"],
+  ["ilmu","Pelajaran apa yang kamu dapat hari ini?","What did you learn today?"],
+  ["harap","Doa apa yang paling ingin kamu panjatkan saat ini?","What du'a is closest to your heart right now?"]],
+ ram:[["ayat","Ayat atau pelajaran apa dari tilawahmu hari ini?","Which verse or lesson stayed with you from today's recitation?"],
+  ["puasa","Apa yang menjaga atau mengganggu kualitas puasamu hari ini?","What protected or harmed the quality of your fast today?"],
+  ["doa","Doa apa yang kamu panjatkan saat berbuka?","What du'a did you make at iftar?"],
+  ["niat","Apa niatmu untuk esok hari?","What is your intention for tomorrow?"],
+  ["syukur","Apa satu nikmat yang paling kamu syukuri hari ini?","What blessing are you most grateful for today?"]],
+ last:[["malam","Doa dan harapan apa yang kamu panjatkan malam ini?","What du'as and hopes are you raising tonight?"]]};
+/* checklist: emoji and time-of-day group per item */
+const ITEM_EMO={fard:"🕌",rawatib:"🙏",dzp:"🌅",dhuha:"☀️",sed:"💝",quran:"📖",istighfar:"🤲",dzs:"🌇",witir:"✨",fast:"🌙",qadha:"📅",kahfi:"📗",sahur:"🍚",rfast:"🌙",iftar:"🍽️",feed:"🍲",tarawih:"🌃",lail:"⭐"};
+const ITEM_GRP={sahur:"pagi",dzp:"pagi",sed:"pagi",dhuha:"pagi",dzs:"malam",iftar:"malam",feed:"malam",tarawih:"malam",witir:"malam",lail:"malam"};
+/* cities for prayer times: name, lat, lng, UTC offset */
+const CITIES=[["Banda Aceh",5.5483,95.3238,7],["Medan",3.5952,98.6722,7],["Padang",-0.9471,100.4172,7],["Pekanbaru",0.5071,101.4478,7],["Batam",1.0456,104.0305,7],["Tanjungpinang",0.9186,104.4554,7],["Jambi",-1.6101,103.6131,7],["Bengkulu",-3.8004,102.2655,7],["Palembang",-2.9761,104.7754,7],["Pangkalpinang",-2.1291,106.109,7],["Bandar Lampung",-5.4292,105.2613,7],["Serang",-6.12,106.1503,7],["Tangerang",-6.1783,106.6319,7],["Jakarta",-6.2088,106.8456,7],["Bekasi",-6.2383,106.9756,7],["Depok",-6.4025,106.7942,7],["Bogor",-6.595,106.8166,7],["Bandung",-6.9175,107.6191,7],["Cirebon",-6.732,108.5523,7],["Semarang",-6.9667,110.4167,7],["Yogyakarta",-7.7956,110.3695,7],["Solo",-7.5755,110.8243,7],["Surabaya",-7.2575,112.7521,7],["Malang",-7.9666,112.6326,7],["Pontianak",-0.0263,109.3425,7],["Palangka Raya",-2.2161,113.9135,7],
+ ["Banjarmasin",-3.3194,114.5908,8],["Balikpapan",-1.2379,116.8529,8],["Samarinda",-0.5022,117.1536,8],["Tarakan",3.3,117.6333,8],["Denpasar",-8.65,115.2167,8],["Mataram",-8.5833,116.1167,8],["Kupang",-10.1772,123.607,8],["Makassar",-5.1477,119.4327,8],["Palu",-0.8917,119.8707,8],["Kendari",-3.9985,122.513,8],["Gorontalo",0.5435,123.0568,8],["Manado",1.4748,124.8421,8],
+ ["Ambon",-3.6954,128.1814,9],["Ternate",0.7893,127.3758,9],["Sorong",-0.8762,131.2558,9],["Jayapura",-2.5337,140.7181,9],["Kuala Lumpur",3.139,101.6869,8],["Singapura / Singapore",1.3521,103.8198,8]];
